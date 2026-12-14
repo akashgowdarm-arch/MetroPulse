@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode tokens */
+    --mp-bg: 248 250 252;
+    --mp-surface: 255 255 255;
+    --mp-surface-elevated: 241 245 249;
+    --mp-fg: 15 23 42;
+    --mp-muted: 71 85 105;
+    --mp-border: 226 232 240;
+  }
+
+  .dark {
+    /* MetroPulse dark navy identity (#070B14 background, #111827 surface) */
+    --mp-bg: 7 11 20;
+    --mp-surface: 17 24 39;
+    --mp-surface-elevated: 30 41 59;
+    --mp-fg: 248 250 252;
+    --mp-muted: 148 163 184;
+    --mp-border: 30 41 59;
+  }
+}

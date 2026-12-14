@@ -1,0 +1,13 @@
+.safety {display:grid;gap:1rem;line-height:1.55;overflow-wrap:anywhere}
+.safety section,.safety.emergency {display:grid;gap:.8rem;align-content:start;border:1px solid rgb(var(--mp-border));background:rgb(var(--mp-surface));border-radius:1rem;padding:1.15rem}
+.safety.emergency {border-inline-start:5px solid #df7625}
+.safety h1 {font-size:1.75rem;font-weight:750}
+.safety h2 {font-size:1.2rem;font-weight:700}
+.safety button,.safety .dial {display:inline-flex;align-items:center;justify-content:center;background:#075985;color:white;border-radius:.6rem;min-height:44px;padding:.55rem 1rem;font-weight:600;width:fit-content}
+.safety .dial {background:#9f3013}
+.safety :focus-visible {outline:3px solid #0284c7;outline-offset:3px}
+.safety form,.safety article,.safety fieldset {display:grid;gap:.65rem;min-width:0}
+.safety article {border-top:1px solid rgb(var(--mp-border));padding-block:.75rem}
+.safety :is(input:not([type=checkbox]),textarea,select) {display:block;background:rgb(var(--mp-bg));border:1px solid #758599;border-radius:.5rem;padding:.65rem;width:100%;min-height:44px}
+.safety input[type=checkbox] {width:1.1rem;height:1.1rem;vertical-align:middle}
+.safety button:disabled {opacity:.65}

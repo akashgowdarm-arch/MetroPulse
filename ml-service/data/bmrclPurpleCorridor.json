@@ -1,0 +1,1778 @@
+{
+  "sourceMetadata": {
+    "sourceId": "vonter-bmrcl-gtfs-odbl",
+    "publisher": "Vonter (derived from BMRCL published timetables and OpenStreetMap)",
+    "authority": "Bengaluru Metro Rail Corporation Limited (BMRCL)",
+    "url": "https://github.com/Vonter/bmrcl-gtfs",
+    "license": "ODbL-1.0",
+    "feedVersion": "20261205",
+    "feedStartDate": "20261205",
+    "feedEndDate": "20271205",
+    "archiveSha256": "1519ff3a8122715549a27793b0e04fb0ee5b56ad8f33993ff8bf46403ee32ca6",
+    "limitations": [
+      "Derived community GTFS compiled from BMRCL timetable images and OpenStreetMap.",
+      "Intermediate station stop timings are interpolated (~1-2 min approximation); short-loop trains may vary.",
+      "No public BMRCL GTFS-RT live train arrival stream is available."
+    ]
+  },
+  "corridor": {
+    "corridorId": "purple-indiranagar-whitefield",
+    "name": "Indiranagar – Whitefield (Kadugodi) Pilot Corridor",
+    "line": "purple",
+    "stationCount": 16,
+    "note": "Indiranagar is the western pilot corridor endpoint (Purple Line continues west to Challaghatta); Whitefield (Kadugodi) is both corridor endpoint and eastern line terminus."
+  },
+  "stations": [
+    {
+      "stationCode": "IDN",
+      "canonicalName": "Indiranagar",
+      "kannadaName": "ಇಂದಿರಾನಗರ",
+      "aliases": [
+        "Indiranagar Metro Station"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 1,
+      "isCorridorEndpoint": true,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.638664,
+          12.978333
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 0,
+      "westboundOffsetSecondsFromWhtm": 1957,
+      "entrances": [
+        {
+          "entranceId": "IDN_A",
+          "name": "Indiranagar – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.63845,
+              12.978429
+            ]
+          }
+        },
+        {
+          "entranceId": "IDN_B",
+          "name": "Indiranagar – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.63925,
+              12.978203
+            ]
+          }
+        },
+        {
+          "entranceId": "IDN_C",
+          "name": "Indiranagar – Entrance C",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.63894,
+              12.978147
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "SVRD",
+      "canonicalName": "Swami Vivekananda Road",
+      "kannadaName": "ಸ್ವಾಮಿ ವಿವೇಕಾನಂದ ರಸ್ತೆ",
+      "aliases": [
+        "SV Road",
+        "S.V. Road"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 2,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.6449,
+          12.985931
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 186,
+      "westboundOffsetSecondsFromWhtm": 1771,
+      "entrances": [
+        {
+          "entranceId": "SVRD_A",
+          "name": "Swami Vivekananda Road – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.64448,
+              12.985871
+            ]
+          }
+        },
+        {
+          "entranceId": "SVRD_B",
+          "name": "Swami Vivekananda Road – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.645096,
+              12.986135
+            ]
+          }
+        },
+        {
+          "entranceId": "SVRD_C",
+          "name": "Swami Vivekananda Road – Entrance C",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.64486,
+              12.985497
+            ]
+          }
+        },
+        {
+          "entranceId": "SVRD_D",
+          "name": "Swami Vivekananda Road – Entrance D",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.64456,
+              12.985412
+            ]
+          }
+        },
+        {
+          "entranceId": "SVRD_E",
+          "name": "Swami Vivekananda Road – Entrance E",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.64427,
+              12.98526
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "BYPH",
+      "canonicalName": "Baiyappanahalli",
+      "kannadaName": "ಬೈಯ್ಯಪ್ಪನಹಳ್ಳಿ ಮೆಟ್ರೋ ನಿಲ್ದಾಣ",
+      "aliases": [
+        "Baiyappanahalli"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 3,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.65236,
+          12.990759
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 307,
+      "westboundOffsetSecondsFromWhtm": 1650,
+      "entrances": [
+        {
+          "entranceId": "BYPH_E",
+          "name": "Baiyappanahalli – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.65251,
+              12.991778
+            ]
+          }
+        },
+        {
+          "entranceId": "BYPH_E_2",
+          "name": "Baiyappanahalli – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.652084,
+              12.992153
+            ]
+          }
+        },
+        {
+          "entranceId": "BYPH_A",
+          "name": "Baiyappanahalli – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.65353,
+              12.989758
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "JTPM",
+      "canonicalName": "Benniganahalli",
+      "kannadaName": "ಬೆನ್ನಿಗಾನಹಳ್ಳಿ",
+      "aliases": [
+        "Tin Factory",
+        "Benniganahalli"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 4,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.668465,
+          12.996516
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 463,
+      "westboundOffsetSecondsFromWhtm": 1494,
+      "entrances": [
+        {
+          "entranceId": "JTPM_A",
+          "name": "Benniganahalli – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.6689,
+              12.997278
+            ]
+          }
+        },
+        {
+          "entranceId": "JTPM_B",
+          "name": "Benniganahalli – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.66862,
+              12.996125
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "KRAM",
+      "canonicalName": "Krishnarajapura",
+      "kannadaName": "ಕೃಷ್ಣರಾಜಪುರ (ಕೆ.ಆರ್.ಪುರ)",
+      "aliases": [
+        "KR Puram",
+        "K.R. Pura",
+        "Krishnarajapura (KR Puram)"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 5,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.67767,
+          12.999902
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 592,
+      "westboundOffsetSecondsFromWhtm": 1365,
+      "entrances": [
+        {
+          "entranceId": "KRAM_E",
+          "name": "Krishnarajapura – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.67734,
+              12.999998
+            ]
+          }
+        },
+        {
+          "entranceId": "KRAM_A",
+          "name": "Krishnarajapura – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.676895,
+              12.999868
+            ]
+          }
+        },
+        {
+          "entranceId": "KRAM_Blue",
+          "name": "Krishnarajapura – Entrance Blue",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.6782,
+              12.999911
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "MDVP",
+      "canonicalName": "Singayyanapalya",
+      "kannadaName": "ಸಿಂಗಯ್ಯನಪಾಳ್ಯ",
+      "aliases": [
+        "Singayyanapalya"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 6,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.69272,
+          12.996545
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 738,
+      "westboundOffsetSecondsFromWhtm": 1219,
+      "entrances": [
+        {
+          "entranceId": "MDVP_A",
+          "name": "Singayyanapalya – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.69256,
+              12.996749
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "GDCP",
+      "canonicalName": "Garudacharpalya",
+      "kannadaName": "ಗರುಡಾಚಾರ್ ಪಾಳ್ಯ",
+      "aliases": [
+        "Garudachar Palya"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 7,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.703674,
+          12.99345
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 880,
+      "westboundOffsetSecondsFromWhtm": 1076,
+      "entrances": [
+        {
+          "entranceId": "GDCP_A",
+          "name": "Garudacharpalya – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.70389,
+              12.99355
+            ]
+          }
+        },
+        {
+          "entranceId": "GDCP_B",
+          "name": "Garudacharpalya – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.70376,
+              12.993212
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "DKIA",
+      "canonicalName": "Hoodi",
+      "kannadaName": "ಹೂಡಿ",
+      "aliases": [
+        "Hoodi Junction"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 8,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.71133,
+          12.988803
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1041,
+      "westboundOffsetSecondsFromWhtm": 915,
+      "entrances": [
+        {
+          "entranceId": "DKIA_A",
+          "name": "Hoodi – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.711494,
+              12.988693
+            ]
+          }
+        },
+        {
+          "entranceId": "DKIA_B",
+          "name": "Hoodi – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.71124,
+              12.98894
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "VWIA",
+      "canonicalName": "Seetharampalya",
+      "kannadaName": "ಸೀತಾರಾಮ ಪಾಳ್ಯ",
+      "aliases": [
+        "Seetharamapalya"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 9,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.708786,
+          12.980856
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1158,
+      "westboundOffsetSecondsFromWhtm": 798,
+      "entrances": [
+        {
+          "entranceId": "VWIA_A",
+          "name": "Seetharampalya – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.708984,
+              12.980889
+            ]
+          }
+        },
+        {
+          "entranceId": "VWIA_B",
+          "name": "Seetharampalya – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.70866,
+              12.98072
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "KDNH",
+      "canonicalName": "Kundalahalli",
+      "kannadaName": "ಕುಂದಲಹಳ್ಳಿ",
+      "aliases": [
+        "Kundalahalli"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 10,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.71556,
+          12.977594
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1266,
+      "westboundOffsetSecondsFromWhtm": 691,
+      "entrances": [
+        {
+          "entranceId": "KDNH_A",
+          "name": "Kundalahalli – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.71566,
+              12.977745
+            ]
+          }
+        },
+        {
+          "entranceId": "KDNH_B",
+          "name": "Kundalahalli – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.71567,
+              12.977392
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "VDHP",
+      "canonicalName": "Nallurahalli",
+      "kannadaName": "ನಲ್ಲೂರಹಳ್ಳಿ",
+      "aliases": [
+        "Nallurhalli"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 11,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.724884,
+          12.976641
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1391,
+      "westboundOffsetSecondsFromWhtm": 566,
+      "entrances": [
+        {
+          "entranceId": "VDHP_A",
+          "name": "Nallurahalli – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.72485,
+              12.976819
+            ]
+          }
+        },
+        {
+          "entranceId": "VDHP_B",
+          "name": "Nallurahalli – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.725,
+              12.976495
+            ]
+          }
+        },
+        {
+          "entranceId": "VDHP_C",
+          "name": "Nallurahalli – Entrance C",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.724655,
+              12.976512
+            ]
+          }
+        },
+        {
+          "entranceId": "VDHP_D",
+          "name": "Nallurahalli – Entrance D",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.7253,
+              12.976464
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "SSHP",
+      "canonicalName": "Sri Sathya Sai Hospital",
+      "kannadaName": "ಶ್ರೀ ಸತ್ಯ ಸಾಯಿ ಆಸ್ಪತ್ರೆ",
+      "aliases": [
+        "Sri Sathya Sai Hospital"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 12,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.72754,
+          12.981195
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1479,
+      "westboundOffsetSecondsFromWhtm": 478,
+      "entrances": [
+        {
+          "entranceId": "SSHP_E",
+          "name": "Sri Sathya Sai Hospital – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.7277,
+              12.981101
+            ]
+          }
+        },
+        {
+          "entranceId": "SSHP_E_2",
+          "name": "Sri Sathya Sai Hospital – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.72744,
+              12.981165
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "ITPL",
+      "canonicalName": "Pattandur Agrahara",
+      "kannadaName": "ಪಟ್ಟಂದೂರು ಅಗ್ರಹಾರ",
+      "aliases": [
+        "ITPL",
+        "Pattandur Agrahara (ITPL)"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 13,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.73777,
+          12.987639
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1629,
+      "westboundOffsetSecondsFromWhtm": 328,
+      "entrances": [
+        {
+          "entranceId": "ITPL_E",
+          "name": "Pattandur Agrahara – Entrance",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.73737,
+              12.987485
+            ]
+          }
+        },
+        {
+          "entranceId": "ITPL_A",
+          "name": "Pattandur Agrahara – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.737915,
+              12.987754
+            ]
+          }
+        },
+        {
+          "entranceId": "ITPL_B",
+          "name": "Pattandur Agrahara – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.73789,
+              12.987424
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "KDGD",
+      "canonicalName": "Kadugodi Tree Park",
+      "kannadaName": "ಕಾಡುಗೋಡಿ ಟ್ರೀ ಪಾರ್ಕ್",
+      "aliases": [
+        "Kadugodi Tree Park"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 14,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.74701,
+          12.98565
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1754,
+      "westboundOffsetSecondsFromWhtm": 203,
+      "entrances": [
+        {
+          "entranceId": "KDGD_A",
+          "name": "Kadugodi Tree Park – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.74714,
+              12.985803
+            ]
+          }
+        },
+        {
+          "entranceId": "KDGD_B",
+          "name": "Kadugodi Tree Park – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.747025,
+              12.985465
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "UWVL",
+      "canonicalName": "Hopefarm Channasandra",
+      "kannadaName": "ಹೋಪ್ ಫಾರ್ಮ್ ಚನ್ನಸಂದ್ರ",
+      "aliases": [
+        "Channasandra",
+        "Hopefarm"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 15,
+      "isCorridorEndpoint": false,
+      "isLineTerminus": false,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.7538,
+          12.987343
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 1857,
+      "westboundOffsetSecondsFromWhtm": 100,
+      "entrances": [
+        {
+          "entranceId": "UWVL_A",
+          "name": "Hopefarm Channasandra – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.7537,
+              12.987327
+            ]
+          }
+        },
+        {
+          "entranceId": "UWVL_B",
+          "name": "Hopefarm Channasandra – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.75405,
+              12.987211
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    },
+    {
+      "stationCode": "WHTM",
+      "canonicalName": "Whitefield (Kadugodi)",
+      "kannadaName": "ವೈಟ್‌ಫೀಲ್ಡ್ (ಕಾಡುಗೋಡಿ)",
+      "aliases": [
+        "Whitefield",
+        "Kadugodi",
+        "Whitefield (Kadugodi)"
+      ],
+      "line": "purple",
+      "corridorId": "purple-indiranagar-whitefield",
+      "corridorOrder": 16,
+      "isCorridorEndpoint": true,
+      "isLineTerminus": true,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.75795,
+          12.995743
+        ]
+      },
+      "coordinatePrecision": "osm_gtfs_station_centroid",
+      "operationalStatus": "operational",
+      "eastboundOffsetSecondsFromIdn": 2091,
+      "westboundOffsetSecondsFromWhtm": 0,
+      "entrances": [
+        {
+          "entranceId": "WHTM_A",
+          "name": "Whitefield (Kadugodi) – Entrance A",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.757835,
+              12.995045
+            ]
+          }
+        },
+        {
+          "entranceId": "WHTM_B",
+          "name": "Whitefield (Kadugodi) – Entrance B",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              77.75808,
+              12.995927
+            ]
+          }
+        }
+      ],
+      "sourceRef": "https://github.com/Vonter/bmrcl-gtfs (ODbL-1.0, derived from BMRCL timetables & OpenStreetMap)"
+    }
+  ],
+  "candidatePickupZones": [
+    {
+      "zoneCode": "PZ-IDN-01",
+      "stationCode": "IDN",
+      "name": "Indiranagar Candidate Pickup Zone (IDN_A)",
+      "entranceReference": "Indiranagar – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.63845,
+          12.978429
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-SVRD-01",
+      "stationCode": "SVRD",
+      "name": "Swami Vivekananda Road Candidate Pickup Zone (SVRD_A)",
+      "entranceReference": "Swami Vivekananda Road – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.64448,
+          12.985871
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-BYPH-01",
+      "stationCode": "BYPH",
+      "name": "Baiyappanahalli Candidate Pickup Zone (BYPH_E)",
+      "entranceReference": "Baiyappanahalli – Entrance",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.65251,
+          12.991778
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-JTPM-01",
+      "stationCode": "JTPM",
+      "name": "Benniganahalli Candidate Pickup Zone (JTPM_A)",
+      "entranceReference": "Benniganahalli – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.6689,
+          12.997278
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-KRAM-01",
+      "stationCode": "KRAM",
+      "name": "Krishnarajapura Candidate Pickup Zone (KRAM_E)",
+      "entranceReference": "Krishnarajapura – Entrance",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.67734,
+          12.999998
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-MDVP-01",
+      "stationCode": "MDVP",
+      "name": "Singayyanapalya Candidate Pickup Zone (MDVP_A)",
+      "entranceReference": "Singayyanapalya – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.69256,
+          12.996749
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-GDCP-01",
+      "stationCode": "GDCP",
+      "name": "Garudacharpalya Candidate Pickup Zone (GDCP_A)",
+      "entranceReference": "Garudacharpalya – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.70389,
+          12.99355
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-DKIA-01",
+      "stationCode": "DKIA",
+      "name": "Hoodi Candidate Pickup Zone (DKIA_A)",
+      "entranceReference": "Hoodi – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.711494,
+          12.988693
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-VWIA-01",
+      "stationCode": "VWIA",
+      "name": "Seetharampalya Candidate Pickup Zone (VWIA_A)",
+      "entranceReference": "Seetharampalya – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.708984,
+          12.980889
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-KDNH-01",
+      "stationCode": "KDNH",
+      "name": "Kundalahalli Candidate Pickup Zone (KDNH_A)",
+      "entranceReference": "Kundalahalli – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.71566,
+          12.977745
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-VDHP-01",
+      "stationCode": "VDHP",
+      "name": "Nallurahalli Candidate Pickup Zone (VDHP_A)",
+      "entranceReference": "Nallurahalli – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.72485,
+          12.976819
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-SSHP-01",
+      "stationCode": "SSHP",
+      "name": "Sri Sathya Sai Hospital Candidate Pickup Zone (SSHP_E)",
+      "entranceReference": "Sri Sathya Sai Hospital – Entrance",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.7277,
+          12.981101
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-ITPL-01",
+      "stationCode": "ITPL",
+      "name": "Pattandur Agrahara Candidate Pickup Zone (ITPL_E)",
+      "entranceReference": "Pattandur Agrahara – Entrance",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.73737,
+          12.987485
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-KDGD-01",
+      "stationCode": "KDGD",
+      "name": "Kadugodi Tree Park Candidate Pickup Zone (KDGD_A)",
+      "entranceReference": "Kadugodi Tree Park – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.74714,
+          12.985803
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-UWVL-01",
+      "stationCode": "UWVL",
+      "name": "Hopefarm Channasandra Candidate Pickup Zone (UWVL_A)",
+      "entranceReference": "Hopefarm Channasandra – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.7537,
+          12.987327
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    },
+    {
+      "zoneCode": "PZ-WHTM-01",
+      "stationCode": "WHTM",
+      "name": "Whitefield (Kadugodi) Candidate Pickup Zone (WHTM_A)",
+      "entranceReference": "Whitefield (Kadugodi) – Entrance A",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          77.757835,
+          12.995045
+        ]
+      },
+      "suggestedPickupType": "mixed_last_mile",
+      "vehicleSuitability": [
+        "auto_rickshaw",
+        "electric_auto",
+        "shared_shuttle"
+      ],
+      "reviewStatus": "candidate",
+      "operationalStatus": "candidate",
+      "provenance": "scheduled",
+      "sourceRef": "Derived from Vonter/bmrcl-gtfs OSM entrance node; NOT field-verified commercial auto stand."
+    }
+  ],
+  "scheduleFrequencyBands": {
+    "holiday:westbound_challaghatta": [
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "05:00:00",
+        "endTimeLocal": "05:30:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "05:30:00",
+        "endTimeLocal": "06:50:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "07:00:00",
+        "endTimeLocal": "10:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:30:00",
+        "endTimeLocal": "10:57:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:57:00",
+        "endTimeLocal": "15:29:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "15:31:00",
+        "endTimeLocal": "16:01:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "16:11:00",
+        "endTimeLocal": "19:41:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "17:41:00",
+        "endTimeLocal": "18:01:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "19:51:00",
+        "endTimeLocal": "22:11:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "22:16:00",
+        "endTimeLocal": "22:46:00",
+        "headwaySeconds": 900
+      }
+    ],
+    "holiday:eastbound_whitefield": [
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "05:00:00",
+        "endTimeLocal": "05:35:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "05:35:00",
+        "endTimeLocal": "06:00:00",
+        "headwaySeconds": 900
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "06:00:00",
+        "endTimeLocal": "06:54:00",
+        "headwaySeconds": 660
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "06:54:00",
+        "endTimeLocal": "07:14:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "07:56:30",
+        "endTimeLocal": "09:21:34",
+        "headwaySeconds": 240
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "09:24:00",
+        "endTimeLocal": "10:04:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "10:04:00",
+        "endTimeLocal": "12:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "12:20:00",
+        "endTimeLocal": "16:52:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "17:37:08",
+        "endTimeLocal": "20:42:34",
+        "headwaySeconds": 300
+      },
+      {
+        "serviceId": "holiday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "20:45:00",
+        "endTimeLocal": "23:15:00",
+        "headwaySeconds": 600
+      }
+    ],
+    "sunday:westbound_challaghatta": [
+      {
+        "serviceId": "sunday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "07:00:00",
+        "endTimeLocal": "10:33:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "sunday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:33:00",
+        "endTimeLocal": "20:09:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "sunday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "20:11:00",
+        "endTimeLocal": "22:41:00",
+        "headwaySeconds": 600
+      }
+    ],
+    "sunday:eastbound_whitefield": [
+      {
+        "serviceId": "sunday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "07:00:00",
+        "endTimeLocal": "07:50:00",
+        "headwaySeconds": 900
+      },
+      {
+        "serviceId": "sunday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "07:50:00",
+        "endTimeLocal": "12:08:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "sunday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "12:08:00",
+        "endTimeLocal": "21:36:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "sunday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "21:38:00",
+        "endTimeLocal": "23:08:00",
+        "headwaySeconds": 600
+      }
+    ],
+    "weekday:westbound_challaghatta": [
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "05:00:00",
+        "endTimeLocal": "05:30:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "05:30:00",
+        "endTimeLocal": "06:50:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "07:00:00",
+        "endTimeLocal": "09:50:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:00:00",
+        "endTimeLocal": "10:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:30:00",
+        "endTimeLocal": "10:57:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:57:00",
+        "endTimeLocal": "15:29:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "15:31:00",
+        "endTimeLocal": "16:01:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "16:11:00",
+        "endTimeLocal": "19:41:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "17:01:00",
+        "endTimeLocal": "17:31:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "19:51:00",
+        "endTimeLocal": "22:11:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "22:16:00",
+        "endTimeLocal": "22:46:00",
+        "headwaySeconds": 900
+      }
+    ],
+    "weekday:eastbound_whitefield": [
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "05:00:00",
+        "endTimeLocal": "05:35:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "05:35:00",
+        "endTimeLocal": "06:00:00",
+        "headwaySeconds": 900
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "06:00:00",
+        "endTimeLocal": "06:54:00",
+        "headwaySeconds": 660
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "06:54:00",
+        "endTimeLocal": "07:14:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "07:56:30",
+        "endTimeLocal": "09:21:34",
+        "headwaySeconds": 240
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "09:24:00",
+        "endTimeLocal": "10:04:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "10:04:00",
+        "endTimeLocal": "12:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "12:20:00",
+        "endTimeLocal": "16:02:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "16:02:00",
+        "endTimeLocal": "16:52:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "17:22:52",
+        "endTimeLocal": "20:39:34",
+        "headwaySeconds": 300
+      },
+      {
+        "serviceId": "weekday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "20:42:00",
+        "endTimeLocal": "23:12:00",
+        "headwaySeconds": 600
+      }
+    ],
+    "monday:westbound_challaghatta": [
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "04:15:00",
+        "endTimeLocal": "04:48:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "04:48:00",
+        "endTimeLocal": "05:10:00",
+        "headwaySeconds": 720
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "05:10:00",
+        "endTimeLocal": "06:50:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "07:00:00",
+        "endTimeLocal": "10:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:30:00",
+        "endTimeLocal": "10:57:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "10:57:00",
+        "endTimeLocal": "15:29:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "15:31:00",
+        "endTimeLocal": "16:01:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "16:11:00",
+        "endTimeLocal": "19:41:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "17:01:00",
+        "endTimeLocal": "17:31:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "19:51:00",
+        "endTimeLocal": "22:11:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "westbound_challaghatta",
+        "startTimeLocal": "22:16:00",
+        "endTimeLocal": "22:46:00",
+        "headwaySeconds": 900
+      }
+    ],
+    "monday:eastbound_whitefield": [
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "04:15:00",
+        "endTimeLocal": "04:50:00",
+        "headwaySeconds": 1200
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "04:50:00",
+        "endTimeLocal": "05:15:00",
+        "headwaySeconds": 900
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "05:15:00",
+        "endTimeLocal": "07:05:00",
+        "headwaySeconds": 660
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "07:51:34",
+        "endTimeLocal": "09:21:34",
+        "headwaySeconds": 240
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "09:24:00",
+        "endTimeLocal": "10:04:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "10:04:00",
+        "endTimeLocal": "12:20:00",
+        "headwaySeconds": 600
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "12:20:00",
+        "endTimeLocal": "16:44:00",
+        "headwaySeconds": 480
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "17:27:08",
+        "endTimeLocal": "20:42:34",
+        "headwaySeconds": 300
+      },
+      {
+        "serviceId": "monday",
+        "direction": "eastbound_whitefield",
+        "startTimeLocal": "20:45:00",
+        "endTimeLocal": "23:15:00",
+        "headwaySeconds": 600
+      }
+    ]
+  }
+}
