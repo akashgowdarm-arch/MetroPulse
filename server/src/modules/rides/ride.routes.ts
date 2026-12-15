@@ -25,6 +25,12 @@ ridesRouter.post(
   rideController.createRequest
 );
 ridesRouter.post(
+  "/requests/station-auto",
+  verifyCsrfProtection,
+  requireRole("passenger"),
+  rideController.bookStationAuto
+);
+ridesRouter.post(
   "/requests/from-pooling",
   verifyCsrfProtection,
   requireRole("passenger"),

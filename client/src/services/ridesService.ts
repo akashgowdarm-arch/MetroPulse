@@ -21,6 +21,14 @@ export async function fetchRideDataStatus(): Promise<{
   return res.data;
 }
 
+export async function bookStationAuto(payload: {
+  pickupStationCode: string;
+  idempotencyKey: string;
+}): Promise<{ rideRequest: RideRequestDTO }> {
+  const res = await apiClient.post("/rides/requests/station-auto", payload);
+  return res.data;
+}
+
 export async function createIndividualRideRequest(payload: {
   pickupStationCode: string;
   pickupZoneCode: string;

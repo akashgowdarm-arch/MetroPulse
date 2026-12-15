@@ -20,7 +20,7 @@ export interface IRideRequestParticipantSnapshot {
   dropoffPoint: {
     type: "Point";
     coordinates: [number, number];
-  };
+  } | null;
   coarseDestinationLabel: string;
   soloEstimatedPaise: number | null;
   acceptedSharePaise: number;
@@ -174,7 +174,7 @@ const rideRequestSchema = new Schema<IRideRequest>(
               default: null,
             },
             partySize: { type: Number, required: true, min: 1, max: 4 },
-            dropoffPoint: { type: geoPointSchema, required: true },
+            dropoffPoint: { type: geoPointSchema, default: null },
             coarseDestinationLabel: { type: String, required: true, trim: true, maxlength: 120 },
             soloEstimatedPaise: { type: Number, default: null },
             acceptedSharePaise: { type: Number, required: true, min: 0 },

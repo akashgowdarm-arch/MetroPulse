@@ -206,8 +206,9 @@ export function DriverRideCoordinationSection({ eligible }: { eligible: boolean 
                 </div>
               </div>
               <p className="text-muted">
-                Est. Total Quote:{" "}
-                <strong>{formatPaiseToInr(off.estimatedTotalFarePaise)}</strong> ({off.routingProvenance}) · Straight-line distance:{" "}
+                {off.routingProvenance === "station_pickup_only"
+                  ? "Ask the passenger for their destination at pickup."
+                  : <>Est. Total Quote: <strong>{formatPaiseToInr(off.estimatedTotalFarePaise)}</strong> ({off.routingProvenance})</>} · Straight-line distance:{" "}
                 {off.straightLineDistanceMeters ?? "N/A"} m · Expires {formatIstDateTime(off.expiresAtUtc)}
               </p>
             </div>

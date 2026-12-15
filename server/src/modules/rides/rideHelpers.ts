@@ -356,7 +356,7 @@ export async function sanitizeRideForActor(params: {
       partySize: p.partySize,
       coarseDestinationLabel: p.coarseDestinationLabel,
       dropoffStopIndex: p.dropoffStopIndex,
-      estimatedFarePaise: isSelf || isAdmin || isAssignedDriver ? p.estimatedFarePaise : null,
+      estimatedFarePaise: r.routingProvenance !== "station_pickup_only" && (isSelf || isAdmin || isAssignedDriver) ? p.estimatedFarePaise : null,
       status: p.status,
       boardedAtUtc: p.boardedAtUtc ?? null,
       droppedOffAtUtc: p.droppedOffAtUtc ?? null,

@@ -35,6 +35,7 @@ test.describe("MetroPulse Phase 7 Micro-Pooling & Fare Allocation E2E", () => {
     await expect(page).toHaveURL(/\/passenger$/);
 
     await page.goto("/passenger/rides");
+    await page.getByRole("tab", { name: /Shared Pooling/i }).click();
     await expect(
       page.getByText(/Shared Last-Mile Micro-Pooling & Fare Estimator/i)
     ).toBeVisible();
@@ -57,6 +58,7 @@ test.describe("MetroPulse Phase 7 Micro-Pooling & Fare Allocation E2E", () => {
     await expect(page).toHaveURL(/\/passenger$/);
 
     await page.goto("/passenger/rides");
+    await page.getByRole("tab", { name: /Shared Pooling/i }).click();
     await page
       .getByLabel(/Destination Cluster \/ Landmark/i)
       .selectOption("hoodi_industrial");
@@ -83,6 +85,7 @@ test.describe("MetroPulse Phase 7 Micro-Pooling & Fare Allocation E2E", () => {
     await expect(page).toHaveURL(/\/passenger(\/rides)?$/);
 
     await page.goto("/passenger/rides");
+    await page.getByRole("tab", { name: /Shared Pooling/i }).click();
     await expect(page.getByText(/Consent 1\/2 accepted/i)).toBeVisible();
     await page.getByRole("button", { name: /Accept Shared Plan/i }).click();
     await expect(
