@@ -1,0 +1,102 @@
+name: MetroPulse dependency remediation candidate
+
+on:
+  push:
+    branches: [phase-14/deployment-readiness]
+    paths: [.github/workflows/dependency-remediation.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-candidate:
+    if: github.ref == 'refs/heads/phase-14/deployment-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 127.0.0.1:27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      npm_config_registry: https://registry.npmjs.org
+      npm_config_replace_registry_host: always
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Upgrade backend packages identified by production audit
+        working-directory: server
+        run: |
+          npm install --save-exact mongoose@9.13.6 zod@4.6.7
+      - name: Upgrade frontend packages identified by production audit
+        working-directory: client
+        run: |
+          npm install --save-exact react-router-dom@7.18.7 zod@4.6.7 @hookform/resolvers@5
+          npm update ws --save
+      - name: Save dependency candidate patch
+        run: |
+          git diff -- server/package.json server/package-lock.json client/package.json client/package-lock.json > dependency-candidate.patch
+          test -s dependency-candidate.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-candidate
+          path: dependency-candidate.patch
+          retention-days: 3
+      - name: Backend production audit
+        working-directory: server
+        run: npm audit --omit=dev --audit-level=high
+      - name: Frontend production audit
+        working-directory: client
+        run: npm audit --omit=dev --audit-level=high
+        if: always()
+      - name: Backend TypeScript compatibility check
+        working-directory: server
+        run: npm run typecheck
+        if: always()
+      - name: Frontend TypeScript compatibility check
+        working-directory: client
+        run: npm run typecheck
+        if: always()
+      - name: Backend build and regression tests
+        working-directory: server
+        run: npm run build && npm test
+        if: always()
+      - name: Frontend build and regression tests
+        working-directory: client
+        run: npm run build && npm test
+        if: always()
+
+  publish-validated-candidate:
+    needs: validate-candidate
+    if: github.ref == 'refs/heads/phase-14/deployment-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase-14/deployment-readiness
+      - uses: actions/download-artifact@v4
+        with:
+          name: dependency-candidate
+      - name: Commit validated dependency updates to isolated branch only
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git apply --check dependency-candidate.patch
+          git apply dependency-candidate.patch
+          git add -- server/package.json server/package-lock.json client/package.json client/package-lock.json
+          test -n "$(git diff --cached --name-only)"
+          if git diff --cached --name-only | grep -Ev '^(server|client)/package(-lock)?\.json$'; then exit 1; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "fix(deps): apply audited and tested production dependency upgrades"
+          git push origin HEAD:refs/heads/phase-14/deployment-readiness
