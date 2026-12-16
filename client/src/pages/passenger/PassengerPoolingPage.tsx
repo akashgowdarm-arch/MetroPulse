@@ -108,7 +108,7 @@ export function PassengerPoolingPage() {
     queryFn: poolingService.fetchMyPoolingProposals,
   });
 
-  const form = useForm<CreateIntentFormValues>({
+  const form = useForm<z.input<typeof createIntentFormSchema>, unknown, CreateIntentFormValues>({
     resolver: zodResolver(createIntentFormSchema),
     defaultValues: {
       pickupStationCode: "IDN",

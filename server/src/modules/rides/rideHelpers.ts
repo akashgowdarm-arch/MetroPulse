@@ -335,7 +335,7 @@ export async function sanitizeRideForActor(params: {
     selfParticipant && !isAssignedDriver && !isAdmin
       ? await PickupConfirmationModel.findOne({
           rideId: r._id,
-          rideParticipantId: selfParticipant._id,
+          rideParticipantId: String(selfParticipant._id),
         })
           .select("consumedAtUtc expiresAtUtc attemptCount maxAttempts lockoutUntilUtc issuedAtUtc")
           .lean()

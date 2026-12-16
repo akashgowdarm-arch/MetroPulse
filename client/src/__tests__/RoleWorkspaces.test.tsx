@@ -44,7 +44,6 @@ function wrap(ui: React.ReactNode) {
       <QueryClientProvider client={qc}>
         <AuthProvider>
           <MemoryRouter
-            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
           >
             {ui}
           </MemoryRouter>

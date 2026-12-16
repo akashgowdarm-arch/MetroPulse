@@ -17,7 +17,11 @@ export async function runWithTransactionFallback<T>(
     });
     return result;
   } catch (error) {
-    const message = error instanceof Error ? error.message : "";
+    // The MongoDB 7 driver wraps standalone write error code 20 and replaces
+    // the server message; inspect the original error without weakening fallback.
+    const original = (error as { originalError?: unknown } | null)?.originalError;
+    const standaloneError = original instanceof Error ? original : error;
+    const message = standaloneError instanceof Error ? standaloneError.message : "";
     const isStandaloneNoTx =
       message.includes("Transaction numbers are only allowed on a replica set") ||
       message.includes("does not support transactions");

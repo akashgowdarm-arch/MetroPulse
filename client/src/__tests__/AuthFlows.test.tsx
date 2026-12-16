@@ -33,7 +33,6 @@ describe("Phase 3 Authentication & Session Frontend Flows", () => {
           <AuthProvider>
             <MemoryRouter
               initialEntries={[initialEntry]}
-              future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
             >
               <Routes>
                 <Route path="/login" element={<LoginPage />} />

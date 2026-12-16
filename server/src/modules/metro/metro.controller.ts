@@ -7,7 +7,7 @@ import { sanitizePlainText } from "../../middleware/sanitize.js";
 import { MetroArrivalRecordModel } from "../../models/MetroArrivalRecord.model.js";
 import { MetroSourceImportModel } from "../../models/MetroSourceImport.model.js";
 import { MetroStationModel, type IMetroStation } from "../../models/MetroStation.model.js";
-import { PickupZoneModel } from "../../models/PickupZone.model.js";
+import { PickupZoneModel, type PickupZoneReviewStatus } from "../../models/PickupZone.model.js";
 import { recordAuditLog } from "../../services/audit.service.js";
 import {
   findNearbyPickupZones,
@@ -442,7 +442,7 @@ export async function getStationPickupZones(
     const station = await resolveStationByIdOrCode(String(req.params.id ?? ""));
     const includeCandidates = req.query.includeCandidates === "true";
 
-    const allowedReview = includeCandidates
+    const allowedReview: PickupZoneReviewStatus[] = includeCandidates
       ? ["candidate", "reviewed", "field_verified"]
       : ["reviewed", "field_verified"];
 

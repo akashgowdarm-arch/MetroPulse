@@ -371,7 +371,7 @@ export async function propagateDisruptionImpacts(
 
       const participants = await RideParticipantModel.find({
         rideId: ride._id,
-        status: { $nin: ["cancelled", "completed", "no_show"] },
+        status: { $nin: ["cancelled", "dropped_off", "no_show"] },
       }).lean();
 
       const recipientPairs: Array<{ uid: mongoose.Types.ObjectId; role: string }> = [

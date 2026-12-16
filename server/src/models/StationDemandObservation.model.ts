@@ -148,10 +148,10 @@ const stationDemandObservationSchema = new Schema<IStationDemandObservation>(
   }
 );
 
-stationDemandObservationSchema.pre("validate", function ensureAlignedWindow(next) {
+stationDemandObservationSchema.pre("validate", function ensureAlignedWindow() {
   if (this.windowStartUtc && this.windowEndUtc) {
     if (this.windowEndUtc.getTime() <= this.windowStartUtc.getTime()) {
-      return next(new Error("windowEndUtc must be strictly after windowStartUtc."));
+      throw new Error("windowEndUtc must be strictly after windowStartUtc.");
     }
   }
   if (
@@ -159,11 +159,8 @@ stationDemandObservationSchema.pre("validate", function ensureAlignedWindow(next
     this.actualRideRequestsCount !== null &&
     this.actualRideRequestsCount !== undefined
   ) {
-    return next(
-      new Error("Missing coverageState must have null actualRideRequestsCount.")
-    );
+    throw new Error("Missing coverageState must have null actualRideRequestsCount.");
   }
-  return next();
 });
 
 stationDemandObservationSchema.index({ dedupKey: 1 }, { unique: true });

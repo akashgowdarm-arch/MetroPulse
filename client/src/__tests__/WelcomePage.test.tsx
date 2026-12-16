@@ -31,7 +31,6 @@ describe("WelcomePage", () => {
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
           <MemoryRouter
-            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
           >
             <WelcomePage />
           </MemoryRouter>
