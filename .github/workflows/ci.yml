@@ -2,9 +2,12 @@ name: MetroPulse CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, phase-14/deployment-readiness]
   pull_request:
     branches: [main, develop]
+
+permissions:
+  contents: read
 
 jobs:
   secret-hygiene:
@@ -40,6 +43,16 @@ jobs:
   server-ci:
     name: Server Typecheck, Build & Test
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 127.0.0.1:27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
     defaults:
       run:
         working-directory: server
@@ -69,4 +82,22 @@ jobs:
           cache: pip
           cache-dependency-path: ml-service/requirements.txt
       - run: pip install -r requirements.txt
-      - run: pytest -v
+      - run: python -m pytest -v
+
+  production-dependency-audit:
+    name: Production Dependency Audit (release gate)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [server, client]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --registry=https://registry.npmjs.org --replace-registry-host=always
+      - run: npm audit --omit=dev --audit-level=high --registry=https://registry.npmjs.org
