@@ -1,3 +1,4 @@
+import { GoogleLogin } from "@/components/GoogleLogin";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { UserPlus } from "lucide-react";
@@ -130,6 +131,7 @@ export function RegisterPage() {
         </Alert>
       )}
 
+      {selectedRole === "passenger" && <GoogleLogin />}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <div>
           <label htmlFor="reg-name" className="block text-xs font-medium">

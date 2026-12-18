@@ -1,3 +1,4 @@
+import { verifyGoogle } from "./firebase.js";
 import crypto from "node:crypto";
 import mongoose, { type ClientSession } from "mongoose";
 import { env } from "../../config/env.js";
@@ -324,6 +325,30 @@ export async function loginUser(
     throw new AppError("Invalid email or password.", 401, "INVALID_CREDENTIALS");
   }
 
+  return finishLogin(user, ctx);
+}
+
+export async function googleLogin(token: string, ctx: { userAgent?: string; ip?: string; correlationId?: string }) {
+  const identity = await verifyGoogle(token);
+  let user = await UserModel.findOne({ firebaseUid: identity.sub });
+  if (!user) {
+    if (await UserModel.exists({ email: identity.email })) {
+      throw new AppError("Email already registered. Use your existing sign-in method.", 409, "ACCOUNT_EXISTS");
+    }
+    const name = identity.name?.trim().slice(0, 120);
+    user = await UserModel.create({
+      firebaseUid: identity.sub, email: identity.email, emailVerified: true,
+      fullName: name && name.length >= 2 ? name : "MetroPulse passenger",
+      role: "passenger", passwordHash: await hashPassword(crypto.randomBytes(32).toString("hex"))
+    });
+  }
+  if (user.status !== "active" || user.email !== identity.email || user.role !== "passenger") {
+    throw new AppError("Please use your existing sign-in method or contact support.", 403, "GOOGLE_DENIED");
+  }
+  return finishLogin(user, ctx);
+}
+
+async function finishLogin(user: IUser, ctx: { userAgent?: string; ip?: string; correlationId?: string }) {
   if (user.status === "suspended") {
     await recordAuditLog({
       actorUserId: String(user._id),

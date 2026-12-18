@@ -13,6 +13,7 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   HOST: z.string().trim().min(1).default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+  FIREBASE_PROJECT_ID: z.string().trim().optional(),
   MONGODB_URI: z.string().trim().optional().default(""),
   JWT_ACCESS_SECRET: z.string().optional().default(""),
   JWT_REFRESH_SECRET: z.string().optional().default(""),

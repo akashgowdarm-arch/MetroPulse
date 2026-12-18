@@ -8,6 +8,7 @@ export interface IUser extends Document {
   fullName: string;
   email: string;
   phone?: string;
+  firebaseUid?: string;
   passwordHash: string;
   role: UserRole;
   status: AccountStatus;
@@ -42,6 +43,7 @@ const userSchema = new Schema<IUser>(
       trim: true,
       default: undefined,
     },
+    firebaseUid: { type: String, unique: true, sparse: true, select: false },
     passwordHash: {
       type: String,
       required: true,

@@ -1,3 +1,4 @@
+import { GoogleLogin } from "@/components/GoogleLogin";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { LockKeyhole, LogIn } from "lucide-react";
@@ -67,7 +68,7 @@ export function LoginPage() {
         <div>
           <h1 className="text-xl font-bold">Sign in to MetroPulse</h1>
           <p className="text-xs text-muted">
-            Short-lived access tokens stay in memory; refresh sessions use HttpOnly cookies.
+            Sign in to manage your journeys and bookings.
           </p>
         </div>
       </div>
@@ -84,6 +85,7 @@ export function LoginPage() {
         </Alert>
       )}
 
+      <GoogleLogin />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <div>
           <label htmlFor="login-email" className="block text-xs font-medium">
