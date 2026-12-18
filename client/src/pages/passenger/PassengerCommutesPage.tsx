@@ -380,8 +380,8 @@ export function PassengerCommutesPage() {
         </div>
       </div>
 
-      <Alert variant="warning" title="Planning Preference Only — Never an Automatic Booking">
-        {t.commuteSimulatedBanner} Each dated trip requires fresh quote review & explicit confirmation before dispatching a simulated request.
+      <Alert variant="info" title="Planning Preference Only — Never an Automatic Booking">
+        {t.commuteSimulatedBanner} Review the latest quote and confirm each trip before sending a simulated ride request.
       </Alert>
 
       <CorridorDisruptionBanner compact />
