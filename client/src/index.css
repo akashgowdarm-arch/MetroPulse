@@ -56,3 +56,34 @@
   .mp-rail { overflow-x:auto; background:none; scroll-snap-type:x proximity }
   .mp-rail button { min-width:2.75rem; scroll-snap-align:center; background:linear-gradient(rgb(var(--mp-primary)) 0 0) center / 100% 4px no-repeat }
 }
+
+/* The poster stays behind the video during startup and when motion is disabled. */
+.mp-cinema {
+  color:white;
+  background:#100d20 url("/metro.webp") 60% center / cover no-repeat;
+  --mp-muted: 232 230 245;
+  --mp-primary: 203 178 255;
+  --mp-on-primary: 30 14 57;
+}
+.mp-footage, .mp-cinema::before {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.mp-footage { z-index:-2; object-fit:cover; object-position:60% center }
+.mp-cinema::before {
+  content:""; z-index:-1;
+  background:linear-gradient(90deg,#100c20 20%,rgba(16,12,32,.79) 37%,rgba(16,12,32,.16) 68%,transparent);
+}
+.mp-motion {
+  position:absolute; right:1rem; bottom:1rem; width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; background:rgba(10,8,23,.72); color:white;
+  border:1px solid #ffffff66;
+}
+@media (hover:hover) {
+  .mp-motion { opacity:0 }
+  .mp-cinema:hover .mp-motion, .mp-motion:focus { opacity:1 }
+}
+@container (max-width:735px) {
+  .mp-cinema .mp-copy { padding: clamp(8rem,38cqw,14rem) 7% 2rem }
+  .mp-cinema::before { background:linear-gradient(180deg,transparent,rgba(16,12,32,.78) 38%,#100c20 94%) }
+  .mp-motion { bottom:auto; top:.75rem; right:.75rem }
+}
