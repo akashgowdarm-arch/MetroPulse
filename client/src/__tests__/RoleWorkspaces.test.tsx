@@ -1309,7 +1309,9 @@ describe("Phase 3 Role Workspaces & Honest Preview Boundaries", () => {
 
     wrap(<PassengerCommutesPage />);
     await waitFor(() => {
-      expect(screen.getByText(/Planning Preference Only — Never an Automatic Booking/i)).toBeInTheDocument();
+      const reminder = screen.getByText(/Planning Preference Only — Never an Automatic Booking/i);
+      expect(reminder).toBeInTheDocument();
+      expect(reminder.closest("[role]")).toHaveAttribute("role", "status");
       expect(screen.getByRole("button", { name: /Save Recurring Schedule/i })).toBeInTheDocument();
     });
 
