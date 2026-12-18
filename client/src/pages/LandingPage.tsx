@@ -1,5 +1,5 @@
 import { NetworkPlanner } from "@/features/network/NetworkPlanner";
-import { ArrowRight, Pause, Play, Car, TrainFront, Users } from "lucide-react";
+import { ArrowRight, Car, TrainFront, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
@@ -10,34 +10,57 @@ import type { UserRole } from "@/types/auth";
 function MetroFootage() {
   const video = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [source, setSource] = useState("/metro.mp4");
 
   useEffect(() => {
     const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const network = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
     const sync = () => setEnabled(!motion?.matches && !network?.saveData);
     sync();
     motion?.addEventListener?.("change", sync);
-    return () => motion?.removeEventListener?.("change", sync);
+    network?.addEventListener?.("change", sync);
+    return () => {
+      motion?.removeEventListener?.("change", sync);
+      network?.removeEventListener?.("change", sync);
+    };
   }, []);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!enabled || !player) return;
+    player.defaultMuted = true;
+    player.muted = true;
+    const resume = () => {
+      if (!player.paused || document.visibilityState === "hidden") return;
+      // Autoplay may require a user gesture. Keep the poster until playback starts.
+      void player.play()?.catch(() => {});
+    };
+    if (player.readyState >= 2) resume();
+    player.addEventListener("canplay", resume);
+    window.addEventListener("pageshow", resume);
+    document.addEventListener("visibilitychange", resume);
+    document.addEventListener("click", resume, true);
+    document.addEventListener("keydown", resume, true);
+    document.addEventListener("touchend", resume, { passive: true });
+    return () => {
+      player.removeEventListener("canplay", resume);
+      window.removeEventListener("pageshow", resume);
+      document.removeEventListener("visibilitychange", resume);
+      document.removeEventListener("click", resume, true);
+      document.removeEventListener("keydown", resume, true);
+      document.removeEventListener("touchend", resume);
+    };
+  }, [enabled, source]);
 
   if (!enabled) return null;
   return (
-    <>
-      <video ref={video} aria-hidden="true" className="mp-footage" muted autoPlay
-        playsInline loop preload="metadata" poster="/metro.webp" src="/metro.mp4"
-        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onError={() => setEnabled(false)} />
-      <button type="button" className="mp-motion" aria-label={playing ? "Pause background video" : "Play background video"}
-        onClick={() => {
-          const player = video.current;
-          if (!player) return;
-          if (player.paused) void player.play().catch(() => setPlaying(false));
-          else player.pause();
-        }}>
-        {playing ? <Pause size={16}/> : <Play size={16}/>}
-      </button>
-    </>
+    <video ref={video} key={source} aria-hidden="true" className="mp-footage"
+      muted autoPlay playsInline loop preload="auto" disablePictureInPicture
+      controls={false} poster="/metro.webp" src={source}
+      onError={() => {
+        if (source === "/metro.mp4") setSource("/metro.webm");
+        else setEnabled(false);
+      }} />
   );
 }
 

@@ -66,19 +66,9 @@
   content:""; z-index:-1;
   background:linear-gradient(90deg,#100c20 20%,rgba(16,12,32,.79) 37%,rgba(16,12,32,.16) 68%,transparent);
 }
-.mp-motion {
-  position:absolute; right:1rem; bottom:1rem; width:44px; height:44px; border-radius:50%;
-  display:grid; place-items:center; background:rgba(10,8,23,.72); color:white;
-  border:1px solid #ffffff66;
-}
-@media (hover:hover) {
-  .mp-motion { opacity:0 }
-  .mp-cinema:hover .mp-motion, .mp-motion:focus { opacity:1 }
-}
 @container (max-width:735px) {
   .mp-cinema .mp-copy { padding: clamp(8rem,38cqw,14rem) 7% 2rem }
   .mp-cinema::before { background:linear-gradient(180deg,transparent,rgba(16,12,32,.78) 38%,#100c20 94%) }
-  .mp-motion { bottom:auto; top:.75rem; right:.75rem }
 }
 
 .mp-network { min-width:0; container-type:inline-size }
