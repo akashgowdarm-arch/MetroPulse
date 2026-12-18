@@ -25,8 +25,16 @@ export function AuthLayout() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-10 sm:px-6">
-        <div className="w-full">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-4 py-6 lg:grid-cols-2 sm:px-6">
+        <aside className="hidden overflow-hidden rounded-3xl bg-[var(--mp-sky)] lg:block">
+          <div className="p-10 pb-0">
+            <p className="mp-line">Bengaluru · Purple Line</p>
+            <h2 className="mt-4 text-4xl font-extrabold">Your ride from the metro.</h2>
+            <p className="mt-3 text-muted">Explore pickup points from Indiranagar to Whitefield and try a simulated auto ride.</p>
+          </div>
+          <img src="/purple-line.svg" width="760" height="510" alt="" />
+        </aside>
+        <div className="w-full min-w-0">
           <Outlet />
         </div>
       </main>

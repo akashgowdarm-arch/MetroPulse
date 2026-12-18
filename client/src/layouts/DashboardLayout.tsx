@@ -259,7 +259,7 @@ export function DashboardLayout() {
             </div>
 
             <div className="flex items-center gap-2">
-              <Badge variant={user.status === "active" ? "success" : "error"}>
+              <Badge className="hidden sm:inline-flex" variant={user.status === "active" ? "success" : "error"}>
                 {user.role} · {user.status}
               </Badge>
 
@@ -291,14 +291,23 @@ export function DashboardLayout() {
 
         <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
           <Outlet />
+          {user.role === "passenger" && <div aria-hidden="true" className="h-24 lg:hidden"/>}
         </main>
+        {user.role === "passenger" && (
+          <nav aria-label="Passenger shortcuts" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+            {([[Home,"Home",""],[MapPin,"Stations","/stations"],[Car,"Rides","/rides"],[Shield,"Support","/support"]] as const).map(([Icon,label,path])=>
+              <NavLink key={label} end to={"/passenger"+path} className={({isActive})=>cn("flex flex-col items-center gap-1 py-3 text-xs font-semibold",isActive?"bg-primary/10 text-primary":"text-muted")}>
+                <Icon size={20}/>{label}
+              </NavLink>)}
+          </nav>
+        )}
       </div>
 
       <Modal
         open={statusModalOpen}
         onClose={() => setStatusModalOpen(false)}
         title="Notifications & Real-Time Connection"
-        description="Authenticated Socket.IO status and Phase 3 notification availability."
+        description="Check the connection for ride updates."
       >
         <div className="space-y-4 text-xs">
           <div className="flex items-center justify-between rounded-xl border border-border bg-surface-elevated p-3">
@@ -309,7 +318,7 @@ export function DashboardLayout() {
                   socketStatus === "connected" ? "text-success" : "text-warning"
                 )}
               />
-              <span>Authenticated Socket.IO</span>
+              <span>Real-time updates</span>
             </div>
             <Badge
               variant={socketStatus === "connected" ? "success" : "warning"}
@@ -321,9 +330,7 @@ export function DashboardLayout() {
             <p className="text-error">Socket error: {socketError}</p>
           )}
           <div className="rounded-xl border border-dashed border-border p-4 text-muted">
-            No live ride or disruption notifications are active in Phase 3. The
-            persistent notifications feed arrives in Phases 8–10 once ride
-            coordination and disruption ingestion APIs are built.
+            If the connection drops, refresh your ride status when you’re back online.
           </div>
         </div>
       </Modal>

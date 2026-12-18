@@ -1,297 +1,100 @@
-import { MotionConfig, motion } from "framer-motion";
-import {
-  ArrowRight,
-  Building2,
-  Car,
-  ChevronDown,
-  Compass,
-  Cpu,
-  Lock,
-  MapPin,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { ArrowRight, Car, ChevronLeft, ChevronRight, MapPin, TrainFront, Users } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useOutletContext } from "react-router-dom";
 import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
-import { Alert } from "@/components/ui/Alert";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { SYNTHETIC_CORRIDOR_STATIONS } from "@/features/previews/syntheticFixtures";
-
-const FAQS = [
-  {
-    q: "Is MetroPulse ready for live ride booking in Bengaluru today?",
-    a: "Not yet. MetroPulse is currently in Phase 3 (Frontend & Role-Based Dashboards) of an academic and pilot development roadmap. Account registration, authentication, profile management, driver/vehicle/operator onboarding, and admin verification queues are operational against the development API; live ride dispatch, forecasting models, and GTFS integration arrive in Phases 4–8.",
-  },
-  {
-    q: "How is MetroPulse different from a standard ride-hailing app?",
-    a: "Instead of waiting reactively for ride requests, MetroPulse is designed around Namma Metro station arrival waves, short-horizon demand forecasting, anti-herding driver positioning guidance, and consent-based shared micro-pooling.",
-  },
-  {
-    q: "Does platform document review mean government-backed identity verification?",
-    a: "No. Reviewing uploaded documents in MetroPulse is an internal platform onboarding step and does not constitute government-backed driving licence or transport permit verification.",
-  },
-  {
-    q: "Are BMRCL train timings live right now?",
-    a: "No public real-time BMRCL GTFS-RT stream is integrated in Phase 3. Corridor station previews use clearly labelled synthetic fixtures until Phase 4 integrates static GTFS schedules and geospatial validation.",
-  },
-];
+import { roleHomePath } from "@/components/ProtectedRoute";
+import type { UserRole } from "@/types/auth";
+import { SYNTHETIC_CORRIDOR_STATIONS as stops } from "@/features/previews/syntheticFixtures";
 
 export function LandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
+  const role = useOutletContext<UserRole | undefined>();
+  const [index, select] = useState(0);
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const track = rail.current;
+    if (track) track.scrollLeft = (index + .5) * track.scrollWidth / stops.length - track.clientWidth / 2;
+  }, [index]);
+  const stop = stops[index]!;
+  const passenger = role === "passenger";
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="space-y-12">
-        <Alert variant="warning" title="Pilot & Academic Development Notice">
-          Sign in to explore the Indiranagar–Whitefield pilot. Trips and train arrivals are simulated. No real drivers are dispatched or payments collected.
-        </Alert>
-
-        {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="rounded-3xl border border-border bg-surface p-6 sm:p-10"
-        >
-          <div className="max-w-3xl space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="primary">
-                <MapPin className="h-3 w-3" />
-                Bengaluru · Purple Line Pilot
-              </Badge>
-              <Badge variant="secondary">Predict. Connect. Move.</Badge>
-            </div>
-
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              AI-Powered Mobility Intelligence &amp; Last-Mile Connectivity
-            </h1>
-
-            <p className="text-base leading-relaxed text-muted">
-              Transforming reactive last-mile transit between Namma Metro stations
-              and Bengaluru neighborhoods into predictive, demand-driven
-              coordination for commuters, independent auto-rickshaw drivers, and
-              shared-shuttle operators.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild size="lg">
-                <Link to="/register?role=passenger">
-                  Passenger Signup
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="secondary" size="lg">
-                <Link to="/register?role=driver">Driver Onboarding</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link to="/register?role=operator">Operator Portal</Link>
-              </Button>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Live Platform Health */}
-        <section aria-labelledby="connectivity-heading" className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="connectivity-heading" className="text-lg font-semibold">
-              Platform Connectivity Status
-            </h2>
-            <span className="text-xs text-muted">Live /api/v1/health check</span>
-          </div>
-          <ApiStatusIndicator />
-        </section>
-
-        {/* Problem Statement */}
-        <section id="problem" aria-labelledby="problem-heading" className="space-y-4">
-          <h2 id="problem-heading" className="text-2xl font-bold tracking-tight">
-            Why Last-Mile Transit Around Metro Stations Needs Intelligence
-          </h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card>
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
-                <Users className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-semibold">For Metro Commuters</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Exiting trains at hubs like KR Puram, Hoodi, or Pattandur
-                Agrahara often means long queues and ride cancellations. Future
-                phases bring station discovery, compatible micro-pooling, and
-                predictable paise-based fare estimates.
-              </p>
-            </Card>
-            <Card>
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary/15 text-secondary">
-                <Car className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-semibold">
-                For Independent Drivers
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Drivers lack visibility into incoming rail exit waves and
-                competing supply. MetroPulse is designed to provide optional,
-                anti-herding positioning guidance and transparent onboarding.
-              </p>
-            </Card>
-            <Card>
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-success/15 text-success">
-                <Building2 className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-semibold">
-                For Mobility Operators
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Shuttle collectives and campus feeders can organize verified
-                organizations, manage member invitations with strict data
-                isolation, and prepare for corridor-level analytics.
-              </p>
-            </Card>
-          </div>
-        </section>
-
-        {/* How It Works */}
-        <section id="how-it-works" aria-labelledby="how-heading" className="space-y-4">
-          <h2 id="how-heading" className="text-2xl font-bold tracking-tight">
-            How the Platform Progresses Across Phases
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                step: "1. Account & Verification",
-                status: "Active (Phase 2–3)",
-                desc: "Role-scoped registration, JWT refresh rotation, private document upload, and administrator approval.",
-                icon: ShieldCheck,
-              },
-              {
-                step: "2. Metro & Geo Registry",
-                status: "Planned (Phase 4)",
-                desc: "Validated BMRCL Purple Line static schedules, pickup gates, and 2dsphere proximity queries.",
-                icon: MapPin,
-              },
-              {
-                step: "3. Demand Forecasting",
-                status: "Planned (Phase 5–6)",
-                desc: "5-, 15-, and 30-minute demand predictions paired with explainable driver positioning.",
-                icon: Cpu,
-              },
-              {
-                step: "4. Pooling & Dispatch",
-                status: "Planned (Phase 7–8)",
-                desc: "Consent-first shared rides, detour bounds, real-time Socket.IO coordination, and pilot metrics.",
-                icon: Compass,
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <Card key={item.step} className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                    <Badge
-                      variant={
-                        item.status.startsWith("Active") ? "success" : "simulated"
-                      }
-                    >
-                      {item.status}
-                    </Badge>
-                  </div>
-                  <h3 className="text-sm font-semibold">{item.step}</h3>
-                  <p className="text-xs leading-relaxed text-muted">{item.desc}</p>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Corridor Overview */}
-        <section id="corridor" aria-labelledby="corridor-heading">
-          <Card className="space-y-4">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-              <div>
-                <h2 id="corridor-heading" className="text-lg font-semibold">
-                  Indiranagar – Whitefield (Kadugodi) Pilot Corridor
-                </h2>
-                <p className="text-xs text-muted">
-                  16 stations along the Namma Metro Purple Line (synthetic preview list; Phase 4 validates official GTFS data).
-                </p>
-              </div>
-              <Badge variant="simulated">Synthetic Preview Fixture</Badge>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {SYNTHETIC_CORRIDOR_STATIONS.map((s) => (
-                <span
-                  key={s.stationId}
-                  className="rounded-lg border border-border bg-surface-elevated px-2.5 py-1 text-xs"
-                >
-                  {s.order}. {s.name}
-                </span>
-              ))}
-            </div>
-          </Card>
-        </section>
-
-        {/* Trust & Safety */}
-        <section aria-labelledby="trust-heading">
-          <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success/15 text-success">
-                <Lock className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 id="trust-heading" className="text-base font-semibold">
-                  Privacy, Security &amp; Honest Operations
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Access tokens stay in memory, refresh cookies use HttpOnly +
-                  CSRF protection, sensitive KYC files are gated via short-lived
-                  signed URLs, and emergency dispatch claims are never fabricated.
-                </p>
-              </div>
-            </div>
-            <Button asChild variant="outline" size="sm" className="shrink-0">
-              <Link to="/privacy">View Draft Privacy Notice</Link>
+    <div className="space-y-10 pb-8 sm:space-y-14">
+      <section id="problem" className="mp-hero">
+        <div className="mp-copy">
+          <p className="mp-line"><TrainFront size={17} /> Bengaluru · Purple Line</p>
+          <h1>From metro to<br/><span>your doorstep.</span></h1>
+          <p className="mp-lead">Choose your station, find a pickup point and try booking an auto. Share your destination at pickup.</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link to={role ? (passenger ? "/passenger/rides" : roleHomePath(role)) : "/login"}>
+                {role ? (passenger ? "Book an auto" : "Open workspace") : "Sign in to book"} <ArrowRight size={18}/>
+              </Link>
             </Button>
-          </Card>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-heading" className="space-y-3">
-          <h2 id="faq-heading" className="text-2xl font-bold tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={item.q}
-                  className="rounded-xl border border-border bg-surface"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-muted transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <p className="border-t border-border px-5 py-3.5 text-xs leading-relaxed text-muted">
-                      {item.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            {role ? <Button asChild variant="outline"><a href="#corridor">See stations</a></Button> :
+              <Button asChild variant="outline" size="lg"><Link to="/login?guest=1">Explore as guest</Link></Button>}
           </div>
-        </section>
-      </div>
-    </MotionConfig>
+          <p className="mt-4 text-xs font-medium text-muted">Simulation only · No real rides or payments</p>
+        </div>
+        <img src="/purple-line.svg" alt="" width="760" height="510"/>
+      </section>
+      <section id="corridor">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="mp-title">Explore the Purple Line</h2>
+          <span className="text-sm text-muted">{stops.length} stations · Simulated pickup points</span>
+        </div>
+        <div className="mt-5 rounded-3xl border border-border bg-surface p-5 sm:p-8">
+          <div className="flex justify-between text-sm font-semibold"><span>Indiranagar</span><span>Whitefield</span></div>
+          <div className="mp-rail" ref={rail}>
+            {stops.map((s,i) => <button key={s.stationId} type="button" aria-label={s.name} aria-pressed={index === i} title={s.name} onClick={()=>select(i)} />)}
+          </div>
+          <div className="mt-3 grid items-center gap-5 border-t border-border pt-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="pilot-stop" className="mp-line">Station {index+1} of {stops.length}</label>
+              <div className="mt-2 flex items-center gap-2">
+                <select className="h-12 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 font-semibold" id="pilot-stop" value={index} onChange={e=>select(Number(e.target.value))}>
+                  {stops.map((s,i)=><option value={i} key={s.stationId}>{s.name}</option>)}
+                </select>
+                <Button variant="outline" className="w-11 px-0" aria-label="Previous station" disabled={!index} onClick={()=>select(index-1)}><ChevronLeft size={18}/></Button>
+                <Button variant="outline" className="w-11 px-0" aria-label="Next station" disabled={index===stops.length-1} onClick={()=>select(index+1)}><ChevronRight size={18}/></Button>
+              </div>
+            </div>
+            <div aria-live="polite" className="space-y-2 text-sm md:pl-6">
+              {stop.pickupZones.map(zone=><p key={zone} className="flex items-center gap-2"><MapPin className="shrink-0 text-primary" size={17}/>{zone}</p>)}
+              <p className="text-muted">Nearby · {stop.nearbyHubs.join(", ")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="how-it-works">
+        <h2 className="mp-title">How station pickup works</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {([
+            [TrainFront,"Pick your stop","Choose the station where you’ll leave the metro. Check the suggested pickup points."],
+            [Car,"Request an auto","Select Book Auto to simulate a pickup. You can tell the driver where you’re going when you meet."],
+            [Users,"Prefer to share?","Use Shared Pooling to compare estimated fares and detours before deciding."]
+          ] as const).map(([Icon,title,body])=><div key={title} className="rounded-2xl bg-primary/5 p-6">
+            <Icon className="mb-4 text-primary"/><h3 className="text-lg font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+          </div>)}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <span>Planning pickups for passengers?</span>
+          <Link className="text-primary underline" to="/register?role=driver">Join as a driver</Link>
+          <Link className="text-primary underline" to="/register?role=operator">Register a fleet</Link>
+        </div>
+      </section>
+      <section id="faq">
+        <h2 className="mp-title mb-4">Common questions</h2>
+        {[
+          ["Will an auto actually arrive?", "No. The Bengaluru pilot uses simulated rides, pickup points and demand forecasts. No driver is dispatched and no money is collected."],
+          ["Can I explore without signing in?", "Yes. Explore as guest to preview the stations. Sign in to try a pickup or manage your commutes."],
+          ["How does MetroPulse help drivers?", "Drivers can explore demand forecasts along the corridor and plan which station to approach before a passenger rush."]
+        ].map(([q,a])=><details key={q} className="border-b border-border py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{a}</p></details>)}
+      </section>
+      <section className="space-y-4">
+        <h2 className="font-semibold">AI-Powered Mobility Intelligence &amp; Last-Mile Connectivity</h2>
+        <ApiStatusIndicator />
+      </section>
+    </div>
   );
 }

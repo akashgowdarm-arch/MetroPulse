@@ -13,8 +13,8 @@ const config: Config = {
         muted: "rgb(var(--mp-muted) / <alpha-value>)",
         border: "rgb(var(--mp-border) / <alpha-value>)",
         primary: {
-          DEFAULT: "#06B6D4",
-          foreground: "#041219",
+          DEFAULT: "rgb(var(--mp-primary) / <alpha-value>)",
+          foreground: "rgb(var(--mp-on-primary) / <alpha-value>)",
         },
         secondary: {
           DEFAULT: "#8B5CF6",

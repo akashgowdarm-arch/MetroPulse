@@ -64,13 +64,13 @@ export function LoginPage() {
   if (new URLSearchParams(location.search).get("guest") === "1") return <GuestCorridor />;
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8">
       <div className="mb-6 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
           <LockKeyhole className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-xl font-bold">Sign in to MetroPulse</h1>
+          <h1 className="text-2xl font-bold">Sign in to MetroPulse</h1>
           <p className="text-xs text-muted">
             Sign in to manage your journeys and bookings.
           </p>
@@ -89,12 +89,9 @@ export function LoginPage() {
         </Alert>
       )}
 
-      <Link to="/login?guest=1" className="mb-4 block rounded-xl border border-primary py-3 text-center text-sm font-semibold text-primary hover:bg-primary/10">
-        Continue as guest
-        <span className="mt-1 block text-xs font-normal text-muted">Explore stations and pickup points without signing in</span>
-      </Link>
+
       <GoogleLogin />
-      <p className="mb-3 text-xs text-muted">Already registered with email? Select a saved login in the email field or enter your MetroPulse password.</p>
+      <p className="mb-3 text-xs text-muted">Use your saved login or enter your MetroPulse password.</p>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <div>
           <label htmlFor="login-email" className="block text-xs font-medium">
@@ -141,6 +138,10 @@ export function LoginPage() {
           {mutation.isPending ? "Signing in..." : "Sign In"}
         </Button>
       </form>
+      <Link to="/login?guest=1" className="mt-4 block rounded-xl bg-primary/5 py-3 text-center text-sm font-semibold text-primary hover:bg-primary/10">
+        Continue as guest
+        <span className="mt-1 block text-xs font-normal text-muted">Explore stations and pickup points without signing in</span>
+      </Link>
 
       <div className="mt-5 space-y-2 text-center text-xs text-muted">
         <p>

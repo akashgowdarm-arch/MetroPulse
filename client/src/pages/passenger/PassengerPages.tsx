@@ -52,7 +52,7 @@ export function PassengerHomePage() {
         <div>
           <h1 className="text-2xl font-bold">Welcome, {user.fullName}</h1>
           <p className="text-xs text-muted">
-            Passenger account workspace · Pilot Corridor: Indiranagar to Whitefield (Purple Line)
+            Bengaluru · Indiranagar to Whitefield
           </p>
         </div>
         <Badge variant={user.emailVerified ? "success" : "warning"}>
@@ -60,53 +60,30 @@ export function PassengerHomePage() {
         </Badge>
       </div>
 
-      <Alert variant="info" title="Pilot service availability">
-        {t.pilotNotice} Choose a station to request a simulated auto. Tell the driver your destination at pickup.
-      </Alert>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card className="space-y-3">
-          <div className="flex items-center justify-between">
-            <UserCheck className="h-5 w-5 text-primary" />
-            <Badge variant="success">Live API</Badge>
-          </div>
-          <h2 className="text-base font-semibold">Profile &amp; Sessions</h2>
-          <p className="text-xs text-muted">
-            Update preferred language ({user.preferredLanguage}), change password, or revoke active device sessions.
-          </p>
-          <Button asChild size="sm" variant="outline">
-            <Link to="/passenger/profile">Manage Profile</Link>
-          </Button>
-        </Card>
-
-        <Card className="space-y-3">
-          <div className="flex items-center justify-between">
-            <MapPin className="h-5 w-5 text-secondary" />
-            <Badge variant="success">Purple Line</Badge>
-          </div>
-          <h2 className="text-base font-semibold">Corridor Stations &amp; Arrivals</h2>
-          <p className="text-xs text-muted">
-            Explore all 16 pilot Indiranagar–Whitefield Purple Line stations, schedule windows, pickup zones, and nearby search.
-          </p>
-          <Button asChild size="sm">
-            <Link to="/passenger/stations">Open Stations &amp; Map</Link>
-          </Button>
-        </Card>
-
-        <Card className="space-y-3">
-          <div className="flex items-center justify-between">
-            <Compass className="h-5 w-5 text-warning" />
-            <Badge variant="simulated">Simulation</Badge>
-          </div>
-          <h2 className="text-base font-semibold">Station autos &amp; pooling</h2>
-          <p className="text-xs text-muted">
-            Request a simulated auto without a destination, or explore shared rides and fare estimates.
-          </p>
-          <Button asChild size="sm" variant="outline">
-            <Link to="/passenger/rides">Book an auto or share a ride</Link>
-          </Button>
-        </Card>
+      <section className="mp-hero">
+        <div className="mp-copy">
+          <p className="mp-line"><TrainFront size={17}/> Purple Line · Simulation</p>
+          <h2>At the metro?<br/><span>Find an auto.</span></h2>
+          <p className="mp-lead">Choose your pickup station. Share your destination with the driver when you meet.</p>
+          <Button asChild size="lg"><Link to="/passenger/rides"><Compass size={19}/> Book an auto or share a ride</Link></Button>
+          <p className="mt-3 text-xs text-muted">No real dispatch or payment</p>
+        </div>
+        <img src="/purple-line.svg" width="760" height="510" alt=""/>
+      </section>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {([
+          [MapPin, "Stations & Map", "Find pickup zones and arrivals", "stations"],
+          [CalendarClock, "Recurring Commutes", "Plan your regular journeys", "commutes"],
+          [UserCheck, "Profile & Sessions", "Manage language and security", "profile"]
+        ] as const).map(([Icon,label,detail,path])=>(
+          <Link key={path} to={`/passenger/${path}`} className="rounded-2xl border border-border bg-surface p-5 hover:border-primary">
+            <Icon className="mb-3 text-primary"/>
+            <h2 className="font-bold">{label} →</h2>
+            <p className="mt-1 text-sm text-muted">{detail}</p>
+          </Link>
+        ))}
       </div>
+      <p className="text-xs text-muted">{t.pilotNotice}</p>
     </div>
   );
 }
