@@ -60,8 +60,8 @@ export function PassengerHomePage() {
         </Badge>
       </div>
 
-      <Alert variant="info" title="Phase 4 Service Availability">
-        {t.pilotNotice} Metro stations, published frequency schedules, geospatial nearby discovery, and pickup-zone metadata are live on MongoDB 2dsphere APIs. Demand forecasting, ride booking, and micro-pooling remain planned for Phases 5–8.
+      <Alert variant="info" title="Pilot service availability">
+        {t.pilotNotice} Choose a station to request a simulated auto. Tell the driver your destination at pickup.
       </Alert>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -82,11 +82,11 @@ export function PassengerHomePage() {
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
             <MapPin className="h-5 w-5 text-secondary" />
-            <Badge variant="success">Phase 4 Live</Badge>
+            <Badge variant="success">Purple Line</Badge>
           </div>
           <h2 className="text-base font-semibold">Corridor Stations &amp; Arrivals</h2>
           <p className="text-xs text-muted">
-            Explore all 16 verified Indiranagar–Whitefield Purple Line stations, schedule windows, pickup zones, and nearby search.
+            Explore all 16 pilot Indiranagar–Whitefield Purple Line stations, schedule windows, pickup zones, and nearby search.
           </p>
           <Button asChild size="sm">
             <Link to="/passenger/stations">Open Stations &amp; Map</Link>
@@ -96,14 +96,14 @@ export function PassengerHomePage() {
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
             <Compass className="h-5 w-5 text-warning" />
-            <Badge variant="simulated">Phase 7 Simulated</Badge>
+            <Badge variant="simulated">Simulation</Badge>
           </div>
-          <h2 className="text-base font-semibold">Micro-Pooling &amp; Fare Estimator</h2>
+          <h2 className="text-base font-semibold">Station autos &amp; pooling</h2>
           <p className="text-xs text-muted">
-            Create consent-based last-mile shared journey intents, inspect solo vs shared INR paise estimates, and review proposals (planning only).
+            Request a simulated auto without a destination, or explore shared rides and fare estimates.
           </p>
           <Button asChild size="sm" variant="outline">
-            <Link to="/passenger/rides">Open Micro-Pooling</Link>
+            <Link to="/passenger/rides">Book an auto or share a ride</Link>
           </Button>
         </Card>
       </div>
@@ -445,7 +445,7 @@ export function PassengerStationsPage() {
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant="success">
-                  {selectedStation?.reviewState ?? "verified"} Station
+                  {selectedStation?.reviewState ?? "pilot"} Station
                 </Badge>
                 {selectedStation && (
                   <span className="font-mono text-[11px] text-muted">
@@ -648,7 +648,7 @@ export function PassengerStationsPage() {
                 )}
 
                 <div className="rounded-lg border border-border bg-surface-elevated p-3 text-[11px] text-muted">
-                  Individual driver locations and positioning moves are strictly private to verified drivers. Live ride booking and micro-pooling matching are planned for Phases 7–8.
+                  Individual driver locations and positioning moves are strictly private to verified drivers. Ride requests and pooling are simulated.
                 </div>
               </div>
             )}
