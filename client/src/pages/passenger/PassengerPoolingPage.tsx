@@ -271,7 +271,7 @@ export function PassengerPoolingPage() {
           </div>
           <p className="mt-1 text-xs text-muted">
             {activeTab === "pooling"
-              ? "Consent-based planning workspace: compare solo vs shared INR paise estimates, verify detour limits, and confirm explicit co-rider terms."
+              ? "Compare estimated fares and detours before agreeing to share."
               : "Request a pickup at your station or check your ride status."}
           </p>
         </div>
@@ -282,7 +282,7 @@ export function PassengerPoolingPage() {
       </div>
 
       {/* Phase 7 Planning + Phase 8 Dispatch Workspace Tabs */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Passenger ride planning views">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-elevated p-1 [&>button]:px-1 [&>button]:py-2" role="tablist" aria-label="Passenger ride planning views">
         <Button
           type="button"
           size="sm"
@@ -301,7 +301,7 @@ export function PassengerPoolingPage() {
           variant={activeTab === "pooling" ? "primary" : "outline"}
           onClick={() => setActiveTab("pooling")}
         >
-          Shared Pooling (Phase 7)
+          Shared Pooling
         </Button>
         <Button
           type="button"
@@ -311,7 +311,7 @@ export function PassengerPoolingPage() {
           variant={activeTab === "active_ride" ? "primary" : "outline"}
           onClick={() => setActiveTab("active_ride")}
         >
-          Active Ride &amp; Chat (Phase 8)
+          Active Ride &amp; Chat
         </Button>
       </div>
 
@@ -342,7 +342,7 @@ export function PassengerPoolingPage() {
         <p>
           Matches and quotes currently use{" "}
           <strong>fictional simulation tariffs</strong> and{" "}
-          <strong>synthetic corridor circuity routing</strong> (not live road navigation or regulated Karnataka auto rates). Accepting a proposal creates a planning commitment for Phase 8 handoff only — no driver is dispatched and no payment is collected.
+          <strong>synthetic corridor circuity routing</strong> (not live road navigation or regulated Karnataka auto rates). Accepting a proposal creates a planning commitment only — no driver is dispatched and no payment is collected.
         </p>
       </Alert>
 
@@ -554,7 +554,7 @@ export function PassengerPoolingPage() {
                           }
                         >
                           {prop.state === "ready_for_phase8_handoff"
-                            ? "Planning Group Ready (Phase 8 Handoff)"
+                            ? "Planning Group Ready"
                             : prop.state}
                         </Badge>
                         <span className="font-mono font-bold">

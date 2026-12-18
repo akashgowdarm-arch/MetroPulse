@@ -57,8 +57,7 @@ export function PassengerIndividualRequestTab({
         <Badge variant="simulated">Simulation only</Badge>
       </CardHeader>
       <Alert variant="warning">
-        Book Auto sends a simulated pickup request to a nearby available driver. No real auto is called.
-        Tell the driver where you want to go when they arrive. No destination or fare estimate is needed to book.
+        Book Auto simulates a pickup. No real auto is called. Share your destination with the driver at pickup.
       </Alert>
       {stationsQ.isError && <Alert variant="error">Could not load metro stations. Try refreshing.</Alert>}
       {bookMut.isError && <Alert variant="error">{(bookMut.error as ApiClientError).message}</Alert>}
@@ -73,7 +72,7 @@ export function PassengerIndividualRequestTab({
             setRequestKey("");
             bookMut.reset();
           }}
-          className="mt-1"
+          className="mt-2 h-12 text-base"
         >
           <option value="">Select the station you’re at</option>
           {stations.map((station) => (
@@ -83,6 +82,7 @@ export function PassengerIndividualRequestTab({
       </div>
       <Button
         type="button"
+        size="lg" className="w-full"
         disabled={!stationCode || bookMut.isPending}
         onClick={() => {
           const key = requestKey || crypto.randomUUID();

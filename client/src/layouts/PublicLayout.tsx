@@ -27,9 +27,9 @@ export function PublicLayout() {
             <MetroPulseLogo />
           </Link>
 
-          <nav className="hidden items-center gap-5 text-xs font-medium text-muted md:flex" aria-label="Public navigation">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-muted lg:flex" aria-label="Public navigation">
             <a href="/#problem" className="hover:text-foreground">
-              Problem
+              Overview
             </a>
             <a href="/#how-it-works" className="hover:text-foreground">
               How It Works
@@ -42,7 +42,7 @@ export function PublicLayout() {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             {user ? (
               <Button asChild size="sm">
                 <Link to={roleHomePath(user.role)}>
@@ -73,7 +73,7 @@ export function PublicLayout() {
             </Button>
           </div>
 
-          <div className="flex items-center gap-2 sm:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <Button
               variant="outline"
               size="sm"
@@ -95,14 +95,14 @@ export function PublicLayout() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-border bg-surface px-4 py-4 sm:hidden">
+          <div className="border-t border-border bg-surface px-4 py-4 lg:hidden">
             <nav className="flex flex-col gap-3 text-sm" aria-label="Mobile public navigation">
               <a
                 href="/#problem"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-muted hover:text-foreground"
               >
-                Problem &amp; Vision
+                Overview &amp; Vision
               </a>
               <a
                 href="/#corridor"
@@ -140,7 +140,7 @@ export function PublicLayout() {
       </header>
 
       <main id="main-content" className="mx-auto min-w-0 [overflow-wrap:anywhere] w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-        <a className="inline-block py-3 font-semibold underline" href="/safety/help">Emergency help · 112</a>
+        
         <Outlet />
       </main>
 
@@ -155,6 +155,7 @@ export function PublicLayout() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
+            <a className="font-semibold underline" href="/safety/help">Emergency help · 112</a>
             <Link to="/privacy" className="hover:text-foreground hover:underline">
               Privacy Policy (Draft)
             </Link>
