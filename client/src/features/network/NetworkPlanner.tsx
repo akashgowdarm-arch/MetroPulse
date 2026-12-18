@@ -19,6 +19,9 @@ export function NetworkPlanner({passenger=false,guest=false,onPilot}:{
   const [line, setLine] = useState<Line>("Purple");
   const [end, setEnd] = useState("Indiranagar");
   const [start, setStart] = useState("Jayanagar");
+  const [search,setSearch] = useState("");
+  const normalize = (s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+  const matches = stations.filter(s=>normalize(s).includes(normalize(search)));
   const track = useRef<HTMLDivElement>(null);
   const id = useId();
   const sequence = stops[line];
@@ -45,8 +48,27 @@ export function NetworkPlanner({passenger=false,guest=false,onPilot}:{
       <span className="flex items-center gap-2 text-sm font-medium text-muted"><TrainFront size={17}/>4 lines · {stations.length} stations · 3 interchanges</span>
     </div>
     <div className="mp-planner">
+      <div className="mb-4">
+        <input type="search" aria-label="Find a metro station" placeholder="Search all stations, e.g. JP Nagar" value={search}
+          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-base"
+          onChange={e=>setSearch(e.target.value)}/>
+        {search.trim() && <div className="mt-2 max-h-60 overflow-auto rounded-xl border border-border p-2">
+          {!matches.length && <p className="p-3 text-sm">No station found. Try a shorter name.</p>}
+          {matches.map(name=><div key={name} className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-2 text-sm last:border-none">
+            <div><strong>{name}</strong><p className="text-xs text-muted">{serves(name).join(" + ")}</p></div>
+            <div className="flex gap-2">
+              <button type="button" className="rounded-lg bg-surface-elevated px-3 py-2" onClick={()=>{
+                if(name===end) choose(start);
+                else setStart(name);
+                setSearch("");
+              }}>Board here</button>
+              <button type="button" className="rounded-lg bg-primary px-3 py-2 text-primary-foreground" onClick={()=>{choose(name);setSearch("");}}>Get off here</button>
+            </div>
+          </div>)}
+        </div>}
+      </div>
       <LinePicker line={line} change={l=>{
-        if (l===line) return;
+        setSearch(""); if (l===line) return;
         setLine(l);
         if (!stops[l].includes(end)) choose(stops[l][0]!);
       }}/>
@@ -68,7 +90,7 @@ export function NetworkPlanner({passenger=false,guest=false,onPilot}:{
       <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
         <h3 className="font-bold">Plan a metro trip</h3>
         <button type="button" className="rounded-lg bg-primary/10 px-3 py-2 text-xs font-semibold text-primary" onClick={()=>{
-          setStart("Indiranagar"); setEnd("Kalena Agrahara"); setLine("Pink");
+          setSearch(""); setStart("Indiranagar"); setEnd("Kalena Agrahara"); setLine("Pink");
         }}>Try a 4-line trip →</button>
       </div>
       <div className="mp-fields">

@@ -98,10 +98,10 @@ export const stops: Record<Line,string[]> = {
   Pink: [
     "Kalena Agrahara",
     "Hulimavu",
-    "IIM Bangalore",
-    "JP Nagar 4th Phase",
+    "Bilekahalli-IIMB (IIM Bangalore)",
+    "NS Palya-JP Nagar 4th Phase",
     "Jayadeva Hospital",
-    "Tavarekere"
+    "SG Palya (Tavarekere)"
   ],
 };
 export const stations = [...new Set(lines.flatMap(line => stops[line]))].sort();

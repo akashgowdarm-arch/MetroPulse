@@ -59,6 +59,9 @@ describe("WelcomePage", () => {
     expect(screen.getByText(/3 changes/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button",{name:"Reverse journey"}));
     expect(station).toHaveDisplayValue("Indiranagar");
+    fireEvent.change(screen.getByRole("searchbox", {name:"Find a metro station"}),{target:{value:"Tavarekere"}});
+    fireEvent.click(screen.getByRole("button",{name:"Get off here"}));
+    expect(station).toHaveDisplayValue("SG Palya (Tavarekere)");
     expect(document.querySelector("video")).toHaveAttribute("src", "/metro.mp4");
   });
 });
