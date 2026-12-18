@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -47,5 +47,12 @@ describe("WelcomePage", () => {
     });
 
     expect(screen.getByText(/metropulse_dev/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Explore as guest" })).toHaveAttribute("href", "/login?guest=1");
+    const station = screen.getByRole("combobox", { name: /Station 1 of 16/i });
+    expect(station).toHaveDisplayValue("Indiranagar");
+    fireEvent.click(screen.getByRole("button", { name: "Next station" }));
+    expect(station).toHaveDisplayValue("Swami Vivekananda Road");
+    fireEvent.click(screen.getByRole("button", { name: "Hoodi" }));
+    expect(station).toHaveDisplayValue("Hoodi");
   });
 });

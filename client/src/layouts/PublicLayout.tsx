@@ -141,7 +141,7 @@ export function PublicLayout() {
 
       <main id="main-content" className="mx-auto min-w-0 [overflow-wrap:anywhere] w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         
-        <Outlet />
+        <Outlet context={user?.role} />
       </main>
 
       <footer className="border-t border-border bg-surface/40 py-8 text-xs text-muted">

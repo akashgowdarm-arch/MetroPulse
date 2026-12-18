@@ -1,14 +1,14 @@
 import { ArrowRight, Car, ChevronLeft, ChevronRight, MapPin, TrainFront, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Button } from "@/components/ui/Button";
 import { roleHomePath } from "@/components/ProtectedRoute";
-import { useAuth } from "@/context/AuthContext";
+import type { UserRole } from "@/types/auth";
 import { SYNTHETIC_CORRIDOR_STATIONS as stops } from "@/features/previews/syntheticFixtures";
 
 export function LandingPage() {
-  const { user } = useAuth();
+  const role = useOutletContext<UserRole | undefined>();
   const [index, select] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -16,7 +16,7 @@ export function LandingPage() {
     if (track) track.scrollLeft = (index + .5) * track.scrollWidth / stops.length - track.clientWidth / 2;
   }, [index]);
   const stop = stops[index]!;
-  const passenger = user?.role === "passenger";
+  const passenger = role === "passenger";
   return (
     <div className="space-y-10 pb-8 sm:space-y-14">
       <section id="problem" className="mp-hero">
@@ -26,11 +26,11 @@ export function LandingPage() {
           <p className="mp-lead">Choose your station, find a pickup point and try booking an auto. Share your destination at pickup.</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to={user ? (passenger ? "/passenger/rides" : roleHomePath(user.role)) : "/login"}>
-                {user ? (passenger ? "Book an auto" : "Open workspace") : "Sign in to book"} <ArrowRight size={18}/>
+              <Link to={role ? (passenger ? "/passenger/rides" : roleHomePath(role)) : "/login"}>
+                {role ? (passenger ? "Book an auto" : "Open workspace") : "Sign in to book"} <ArrowRight size={18}/>
               </Link>
             </Button>
-            {user ? <Button asChild variant="outline"><a href="#corridor">See stations</a></Button> :
+            {role ? <Button asChild variant="outline"><a href="#corridor">See stations</a></Button> :
               <Button asChild variant="outline" size="lg"><Link to="/login?guest=1">Explore as guest</Link></Button>}
           </div>
           <p className="mt-4 text-xs font-medium text-muted">Simulation only · No real rides or payments</p>
@@ -91,7 +91,10 @@ export function LandingPage() {
           ["How does MetroPulse help drivers?", "Drivers can explore demand forecasts along the corridor and plan which station to approach before a passenger rush."]
         ].map(([q,a])=><details key={q} className="border-b border-border py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{a}</p></details>)}
       </section>
-      <ApiStatusIndicator />
+      <section className="space-y-4">
+        <h2 className="font-semibold">AI-Powered Mobility Intelligence &amp; Last-Mile Connectivity</h2>
+        <ApiStatusIndicator />
+      </section>
     </div>
   );
 }
