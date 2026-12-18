@@ -62,6 +62,17 @@ describe("WelcomePage", () => {
     fireEvent.change(screen.getByRole("searchbox", {name:"Find a metro station"}),{target:{value:"Tavarekere"}});
     fireEvent.click(screen.getByRole("button",{name:"Get off here"}));
     expect(station).toHaveDisplayValue("SG Palya (Tavarekere)");
-    expect(document.querySelector("video")).toHaveAttribute("src", "/metro.mp4");
+    const video = document.querySelector("video")!;
+    expect(video).toHaveAttribute("src", "/metro.mp4");
+    expect(video.muted).toBe(true);
+    expect(video.autoplay && video.loop && video.playsInline).toBe(true);
+    expect(video.controls).toBe(false);
+    expect(screen.queryByRole("button", {name:/background video/i})).toBeNull();
+    const play = vi.spyOn(video,"play").mockRejectedValueOnce(new Error("Blocked")).mockResolvedValue(undefined);
+    fireEvent.canPlay(video);
+    fireEvent.click(document.body);
+    expect(play).toHaveBeenCalledTimes(2);
+    fireEvent.error(video);
+    expect(document.querySelector("video")).toHaveAttribute("src","/metro.webm");
   });
 });
