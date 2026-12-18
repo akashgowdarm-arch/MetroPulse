@@ -37,11 +37,7 @@ const PassengerStationsPage = lazy(() =>
     default: m.PassengerStationsPage,
   }))
 );
-const PassengerFuturePage = lazy(() =>
-  import("@/pages/passenger/PassengerPages").then((m) => ({
-    default: m.PassengerFuturePage,
-  }))
-);
+const PassengerSupport = lazy(() => import("@/pages/passenger/PassengerSupport"));
 const PassengerPoolingPage = lazy(() =>
   import("@/pages/passenger/PassengerPoolingPage").then((m) => ({
     default: m.PassengerPoolingPage,
@@ -255,7 +251,7 @@ export function AppRouter() {
               path="notifications"
               element={<PassengerNotificationsPage />}
             />
-            <Route path="support" element={<PassengerFuturePage section="support" />} />
+            <Route path="support" element={<PassengerSupport />} />
             <Route path="profile" element={<ProfileSettingsView />} />
           </Route>
 

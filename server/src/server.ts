@@ -1,3 +1,4 @@
+import { initializePilot } from "./services/pilotImport.js";
 import http from "node:http";
 import { createApp } from "./app.js";
 import { connectDatabase, disconnectDatabase } from "./config/db.js";
@@ -25,6 +26,7 @@ import { initializeSocketServer } from "./sockets/index.js";
 async function startServer(): Promise<void> {
   const connected = await connectDatabase();
   if (connected) {
+    await initializePilot();
     await reconcileExpiredRidesAndOffers().catch((err) => {
       logger.warn({ err: String(err) }, "Startup ride reconciliation sweep skipped");
     });
