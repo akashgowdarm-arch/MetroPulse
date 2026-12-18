@@ -158,6 +158,19 @@ export async function createRequest(
   }
 }
 
+const stationBookingSchema = z.object({
+  pickupStationCode: z.string().trim().min(2).max(16),
+  idempotencyKey: z.string().trim().min(4).max(100),
+}).strict();
+
+export async function bookStationAuto(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    res.status(201).json(await rideReqs.bookStationAuto(req.authUser!._id, stationBookingSchema.parse(req.body)));
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function convertFromPooling(
   req: Request,
   res: Response,

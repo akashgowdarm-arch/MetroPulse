@@ -19,7 +19,7 @@ export interface IRideParticipant extends Document {
   dropoffPoint: {
     type: "Point";
     coordinates: [number, number];
-  };
+  } | null;
   dropoffStopIndex: number;
   estimatedFarePaise: number;
   soloComparablePaise: number | null;
@@ -45,16 +45,11 @@ const rideParticipantSchema = new Schema<IRideParticipant>(
     partySize: { type: Number, required: true, min: 1, max: 4 },
     coarseDestinationLabel: { type: String, required: true, trim: true, maxlength: 120 },
     dropoffPoint: {
-      type: {
-        type: String,
-        enum: ["Point"],
-        required: true,
-        default: "Point",
-      },
-      coordinates: {
-        type: [Number],
-        required: true,
-      },
+      type: new Schema(
+        { type: { type: String, enum: ["Point"], required: true }, coordinates: { type: [Number], required: true } },
+        { _id: false }
+      ),
+      default: null,
     },
     dropoffStopIndex: { type: Number, required: true, min: 1 },
     estimatedFarePaise: { type: Number, required: true, min: 0 },

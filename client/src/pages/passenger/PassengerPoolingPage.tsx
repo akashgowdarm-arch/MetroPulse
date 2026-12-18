@@ -75,7 +75,7 @@ type CreateIntentFormValues = z.infer<typeof createIntentFormSchema>;
 
 export function PassengerPoolingPage() {
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"pooling" | "individual" | "active_ride">("pooling");
+  const [activeTab, setActiveTab] = useState<"pooling" | "individual" | "active_ride">("individual");
   const [selectedStation, setSelectedStation] = useState("IDN");
   const [lastNoMatch, setLastNoMatch] = useState<{
     reasons: string[];
@@ -108,7 +108,7 @@ export function PassengerPoolingPage() {
     queryFn: poolingService.fetchMyPoolingProposals,
   });
 
-  const form = useForm<CreateIntentFormValues>({
+  const form = useForm<z.input<typeof createIntentFormSchema>, unknown, CreateIntentFormValues>({
     resolver: zodResolver(createIntentFormSchema),
     defaultValues: {
       pickupStationCode: "IDN",
@@ -255,24 +255,6 @@ export function PassengerPoolingPage() {
   const intents = intentsQ.data?.intents ?? [];
   const proposals = proposalsQ.data?.proposals ?? [];
 
-  if (intentsQ.isLoading || proposalsQ.isLoading) {
-    return (
-      <div className="space-y-4">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-56 w-full" />
-      </div>
-    );
-  }
-
-  if (intentsQ.isError) {
-    return (
-      <ErrorState
-        message={(intentsQ.error as ApiClientError)?.message ?? "Unable to load pooling planner."}
-        onRetry={() => void intentsQ.refetch()}
-      />
-    );
-  }
-
   return (
     <div className="space-y-6">
       {/* Header & Mode Banner */}
@@ -281,14 +263,16 @@ export function PassengerPoolingPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Compass className="h-5 w-5 text-primary" />
             <h1 className="text-2xl font-bold">
-              Shared Last-Mile Micro-Pooling &amp; Fare Estimator
+              {activeTab === "pooling" ? "Shared Last-Mile Micro-Pooling & Fare Estimator" : "Metro station rides"}
             </h1>
             <Badge variant={gate?.effectiveMode === "REAL" ? "success" : "simulated"}>
               Mode: {gate?.effectiveMode ?? "SIMULATED"}
             </Badge>
           </div>
           <p className="mt-1 text-xs text-muted">
-            Consent-based planning workspace: compare solo vs shared INR paise estimates, verify detour limits, and confirm explicit co-rider terms.
+            {activeTab === "pooling"
+              ? "Consent-based planning workspace: compare solo vs shared INR paise estimates, verify detour limits, and confirm explicit co-rider terms."
+              : "Request a pickup at your station or check your ride status."}
           </p>
         </div>
         <Button type="button" size="sm" variant="outline" onClick={invalidateAll}>
@@ -303,21 +287,21 @@ export function PassengerPoolingPage() {
           type="button"
           size="sm"
           role="tab"
-          aria-selected={activeTab === "pooling"}
-          variant={activeTab === "pooling" ? "primary" : "outline"}
-          onClick={() => setActiveTab("pooling")}
+          aria-selected={activeTab === "individual"}
+          variant={activeTab === "individual" ? "primary" : "outline"}
+          onClick={() => setActiveTab("individual")}
         >
-          Shared Pooling (Phase 7)
+          Station Pickup
         </Button>
         <Button
           type="button"
           size="sm"
           role="tab"
-          aria-selected={activeTab === "individual"}
-          variant={activeTab === "individual" ? "primary" : "outline"}
-          onClick={() => setActiveTab("individual")}
+          aria-selected={activeTab === "pooling"}
+          variant={activeTab === "pooling" ? "primary" : "outline"}
+          onClick={() => setActiveTab("pooling")}
         >
-          Individual Ride (Phase 8)
+          Shared Pooling (Phase 7)
         </Button>
         <Button
           type="button"
@@ -341,7 +325,14 @@ export function PassengerPoolingPage() {
 
       {activeTab === "active_ride" && <PassengerActiveRidePanel />}
 
-      {activeTab === "pooling" && (
+      {activeTab === "pooling" && (intentsQ.isLoading || proposalsQ.isLoading ? (
+        <div className="space-y-4"><Skeleton className="h-24 w-full" /><Skeleton className="h-56 w-full" /></div>
+      ) : intentsQ.isError || proposalsQ.isError ? (
+        <ErrorState
+          message={((intentsQ.error ?? proposalsQ.error) as ApiClientError)?.message ?? "Unable to load pooling planner."}
+          onRetry={() => { void intentsQ.refetch(); void proposalsQ.refetch(); }}
+        />
+      ) : (
         <>
 
       <Alert
@@ -791,7 +782,7 @@ export function PassengerPoolingPage() {
         )}
       </Card>
         </>
-      )}
+      ))}
     </div>
   );
 }

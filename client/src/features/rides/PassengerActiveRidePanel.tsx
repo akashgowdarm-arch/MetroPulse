@@ -23,58 +23,23 @@ import * as metroService from "@/services/metroService";
 import * as ridesService from "@/services/ridesService";
 import { formatIstDateTime, formatPaiseToInr } from "@/utils/format";
 
-const DESTINATION_PRESETS = [
-  { id: "itpl", label: "ITPL Main Road Cluster (Whitefield)", lat: 12.9866, lng: 77.7367 },
-  { id: "hoodi", label: "Hoodi Circle Industrial Cluster", lat: 12.9912, lng: 77.7165 },
-  { id: "bagmane", label: "CV Raman Nagar / Bagmane Area", lat: 12.9806, lng: 77.6612 },
-] as const;
-
 export function PassengerIndividualRequestTab({
   onConvertedOrConfirmed,
 }: {
   onConvertedOrConfirmed: () => void;
 }) {
-  const { user } = useAuth();
-  const t = getTranslator(user?.preferredLanguage ?? "en");
   const queryClient = useQueryClient();
-  const [stationCode, setStationCode] = useState("IDN");
-  const [zoneCode, setZoneCode] = useState("IDN-PZ1");
-  const [presetId, setPresetId] = useState<string>("itpl");
-  const [partySize, setPartySize] = useState(1);
-  const [consentChecked, setConsentChecked] = useState(true);
+  const [stationCode, setStationCode] = useState("");
+  const [requestKey, setRequestKey] = useState("");
 
   const stationsQ = useQuery({
     queryKey: ["ride-stations"],
     queryFn: () => metroService.fetchMetroStations({ limit: 50 }),
   });
 
-  const zonesQ = useQuery({
-    queryKey: ["ride-zones", stationCode],
-    queryFn: () => metroService.fetchStationPickupZones(stationCode, true),
-    enabled: Boolean(stationCode),
-  });
-
-  useEffect(() => {
-    const zones = zonesQ.data?.pickupZones ?? [];
-    if (zones.length > 0 && !zones.some((z) => z.zoneCode === zoneCode)) {
-      setZoneCode(zones[0].zoneCode);
-    }
-  }, [zonesQ.data, zoneCode]);
-
-  const createDraftMut = useMutation({
-    mutationFn: () => {
-      const preset = DESTINATION_PRESETS.find((p) => p.id === presetId) ?? DESTINATION_PRESETS[0];
-      return ridesService.createIndividualRideRequest({
-        pickupStationCode: stationCode,
-        pickupZoneCode: zoneCode,
-        destinationLat: preset.lat,
-        destinationLng: preset.lng,
-        destinationDisplayArea: preset.label,
-        partySize,
-        requestedDepartureUtc: new Date(Date.now() + 10 * 60_000).toISOString(),
-        simulationConsentGranted: consentChecked,
-      });
-    },
+  const bookMut = useMutation({
+    mutationFn: (idempotencyKey: string) =>
+      ridesService.bookStationAuto({ pickupStationCode: stationCode, idempotencyKey }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["my-ride-requests"] });
       onConvertedOrConfirmed();
@@ -82,117 +47,50 @@ export function PassengerIndividualRequestTab({
   });
 
   const stations = stationsQ.data?.stations ?? [];
-  const zones = zonesQ.data?.pickupZones ?? [];
 
   return (
     <Card className="space-y-4">
       <CardHeader className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Car className="h-4 w-4 text-primary" />
-          <CardTitle className="text-base">
-            Request Individual Simulated Last-Mile Ride
-          </CardTitle>
-        </div>
-        <Badge variant="simulated">Mode: SIMULATED</Badge>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Car className="h-4 w-4 text-primary" /> Request an auto at your metro station
+        </CardTitle>
+        <Badge variant="simulated">Simulation only</Badge>
       </CardHeader>
-
-      <Alert variant="warning" title={t.rideSimulatedBanner}>
-        Creates a reviewable request quote using synthetic corridor circuity. You must confirm dispatch explicitly before eligible drivers receive offers.
+      <Alert variant="warning">
+        Book Auto sends a simulated pickup request to a nearby available driver. No real auto is called.
+        Tell the driver where you want to go when they arrive. No destination or fare estimate is needed to book.
       </Alert>
-
-      {createDraftMut.isError && (
-        <Alert variant="error">
-          {(createDraftMut.error as ApiClientError)?.message}
-        </Alert>
-      )}
-
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-        <div>
-          <label htmlFor="indiv-station" className="block font-medium">
-            Pickup Metro Station
-          </label>
-          <Select
-            id="indiv-station"
-            value={stationCode}
-            onChange={(e) => setStationCode(e.target.value)}
-            className="mt-1"
-          >
-            {stations.map((s) => (
-              <option key={s.stationCode} value={s.stationCode}>
-                {s.corridorOrder}. {s.canonicalName} ({s.stationCode})
-              </option>
-            ))}
-          </Select>
-        </div>
-        <div>
-          <label htmlFor="indiv-zone" className="block font-medium">
-            Pickup Zone Bay
-          </label>
-          <Select
-            id="indiv-zone"
-            value={zoneCode}
-            onChange={(e) => setZoneCode(e.target.value)}
-            className="mt-1"
-          >
-            {zones.map((z) => (
-              <option key={z.zoneCode} value={z.zoneCode}>
-                {z.name} ({z.reviewStatus})
-              </option>
-            ))}
-          </Select>
-        </div>
-        <div>
-          <label htmlFor="indiv-dest" className="block font-medium">
-            Demo Destination Landmark
-          </label>
-          <Select
-            id="indiv-dest"
-            value={presetId}
-            onChange={(e) => setPresetId(e.target.value)}
-            className="mt-1"
-          >
-            {DESTINATION_PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <div>
-          <label htmlFor="indiv-seats" className="block font-medium">
-            Seats Needed
-          </label>
-          <Select
-            id="indiv-seats"
-            value={String(partySize)}
-            onChange={(e) => setPartySize(Number(e.target.value))}
-            className="mt-1"
-          >
-            <option value="1">1 seat</option>
-            <option value="2">2 seats</option>
-            <option value="3">3 seats</option>
-          </Select>
-        </div>
+      {stationsQ.isError && <Alert variant="error">Could not load metro stations. Try refreshing.</Alert>}
+      {bookMut.isError && <Alert variant="error">{(bookMut.error as ApiClientError).message}</Alert>}
+      <div>
+        <label htmlFor="indiv-station" className="block font-medium">Pickup metro station</label>
+        <Select
+          id="indiv-station"
+          value={stationCode}
+          disabled={bookMut.isPending}
+          onChange={(e) => {
+            setStationCode(e.target.value);
+            setRequestKey("");
+            bookMut.reset();
+          }}
+          className="mt-1"
+        >
+          <option value="">Select the station you’re at</option>
+          {stations.map((station) => (
+            <option key={station.stationCode} value={station.stationCode}>{station.canonicalName}</option>
+          ))}
+        </Select>
       </div>
-
-      <label className="flex items-start gap-2 rounded-lg border border-border bg-background p-3 text-xs cursor-pointer">
-        <input
-          type="checkbox"
-          checked={consentChecked}
-          onChange={(e) => setConsentChecked(e.target.checked)}
-          className="mt-0.5"
-        />
-        <span>
-          <strong>Explicit Simulation Consent:</strong> I acknowledge this request uses fictional simulation pricing and synthetic coordinates without live commercial vehicle dispatch.
-        </span>
-      </label>
-
       <Button
         type="button"
-        disabled={!consentChecked || createDraftMut.isPending}
-        onClick={() => createDraftMut.mutate()}
+        disabled={!stationCode || bookMut.isPending}
+        onClick={() => {
+          const key = requestKey || crypto.randomUUID();
+          setRequestKey(key);
+          bookMut.mutate(key);
+        }}
       >
-        Review Simulated Solo Estimate
+        {bookMut.isPending ? "Requesting…" : "Book Auto"}
       </Button>
     </Card>
   );
@@ -392,12 +290,13 @@ export function PassengerActiveRidePanel() {
                   </div>
                 </div>
                 <p className="text-muted">
-                  Station {rq.pickupStationCode} · Bay {rq.pickupZoneCode} · Est. Your Share:{" "}
-                  <strong>
-                    {formatPaiseToInr(rq.selfParty?.acceptedSharePaise ?? rq.fareSnapshot.totalEstimatedPaise)}
-                  </strong>{" "}
-                  (Fictional {rq.fareSnapshot.provenance}) · Consented{" "}
-                  {rq.consentedPartiesCount}/{rq.totalPartiesCount} · Expires{" "}
+                  Station {rq.pickupStationCode} · Bay {rq.pickupZoneCode} ·{" "}
+                  {rq.fareSnapshot.routingProvenance === "station_pickup_only" ? (
+                    rq.status === "no_driver" ? "No nearby driver available" : "Tell the driver your destination at pickup"
+                  ) : (
+                    <>Est. Your Share: <strong>{formatPaiseToInr(rq.selfParty?.acceptedSharePaise ?? rq.fareSnapshot.totalEstimatedPaise)}</strong>{" "}
+                    (Fictional {rq.fareSnapshot.provenance}) · Consented {rq.consentedPartiesCount}/{rq.totalPartiesCount}</>
+                  )} · Expires{" "}
                   {formatIstDateTime(rq.expiresAtUtc)}
                 </p>
                 {rq.closedReason && (

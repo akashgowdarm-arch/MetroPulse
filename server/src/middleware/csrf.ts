@@ -12,7 +12,7 @@ export function issueCsrfCookie(res: Response): string {
   res.cookie(CSRF_COOKIE_NAME, token, {
     httpOnly: false,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/",
     maxAge: env.JWT_REFRESH_EXPIRES_DAYS * 24 * 60 * 60 * 1000,
   });
@@ -23,14 +23,14 @@ export function setRefreshTokenCookie(res: Response, refreshToken: string): void
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/api/v1/auth",
     maxAge: env.JWT_REFRESH_EXPIRES_DAYS * 24 * 60 * 60 * 1000,
   });
   res.cookie(SESSION_HINT_COOKIE_NAME, "1", {
     httpOnly: false,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/",
     maxAge: env.JWT_REFRESH_EXPIRES_DAYS * 24 * 60 * 60 * 1000,
   });
@@ -40,19 +40,19 @@ export function clearAuthCookies(res: Response): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/api/v1/auth",
   });
   res.clearCookie(CSRF_COOKIE_NAME, {
     httpOnly: false,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/",
   });
   res.clearCookie(SESSION_HINT_COOKIE_NAME, {
     httpOnly: false,
     secure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production" && env.COOKIE_SECURE ? "none" : "lax",
     path: "/",
   });
 }

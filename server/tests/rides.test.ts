@@ -174,6 +174,43 @@ describe("Phase 8 Real-Time Ride Coordination, Concurrency, Pickup Security & Ch
     await cleanupTestArtifacts();
   });
 
+  it("books a simulated station pickup without a destination or a separate confirmation", async () => {
+    await seedStationsAndZones();
+    const p1 = await seedPassenger(31);
+    const p2 = await seedPassenger(32);
+    const driver = await seedOnlineEligibleDriver(32, "KA03RD3032", 3);
+    const body = { pickupStationCode: "IDN", idempotencyKey: "station-pickup-1" };
+    const book = (token: string, payload: object) => request(app)
+      .post("/api/v1/rides/requests/station-auto")
+      .set("Authorization", `Bearer ${token}`).send(payload);
+
+    const invalid = await book(p1.auth.token, { ...body, destinationDisplayArea: "Not accepted" });
+    expect(invalid.status).toBe(400);
+
+    const booked = await book(p1.auth.token, body);
+    expect(booked.status, JSON.stringify(booked.body)).toBe(201);
+    const rideRequest = booked.body.rideRequest;
+    expect(rideRequest).toMatchObject({
+      status: "offer_pending", dataMode: "SIMULATED", pickupStationCode: "IDN",
+      fareSnapshot: { routingProvenance: "station_pickup_only" },
+    });
+    const stored = await RideRequestModel.findById(rideRequest.id).lean();
+    expect(stored?.participants[0]?.dropoffPoint).toBeNull();
+    expect((await book(p1.auth.token, body)).body.rideRequest.id).toBe(rideRequest.id);
+    expect(await DriverOfferModel.countDocuments({ rideRequestId: rideRequest.id, active: true })).toBe(1);
+
+    const offer = await DriverOfferModel.findOne({ rideRequestId: rideRequest.id });
+    const accepted = await request(app).post(`/api/v1/drivers/me/ride-offers/${offer!._id}/accept`)
+      .set("Authorization", `Bearer ${driver.auth.token}`).send({});
+    expect(accepted.status, JSON.stringify(accepted.body)).toBe(200);
+    expect(accepted.body.ride.status).toBe("assigned");
+    expect(accepted.body.ride.participants[0].estimatedFarePaise).toBeNull();
+    expect((await RideParticipantModel.findOne({ rideRequestId: rideRequest.id }).lean())?.dropoffPoint).toBeNull();
+
+    const unavailable = await book(p2.auth.token, { ...body, idempotencyKey: "station-no-driver" });
+    expect(unavailable.body.rideRequest.status).toBe("no_driver");
+  });
+
   it("executes individual ride request lifecycle, strict keyed pickup code security, notifications, and resource release", async () => {
     await seedStationsAndZones();
     const p1 = await seedPassenger(1);

@@ -390,9 +390,9 @@ export async function loadSystemDataset(params: {
   stationCode?: string;
   horizonMinutes?: 5 | 15 | 30;
 }): Promise<LoadedAnalyticsDataset> {
-  const obsDataModes =
+  const obsDataModes: readonly import("../../types/provenance.js").DataMode[] =
     params.dataMode === "SIMULATED" ? ["SIMULATED"] : ["LIVE", "HISTORICAL"];
-  const fcstDataModes =
+  const fcstDataModes: readonly import("../../types/provenance.js").DataMode[] =
     params.dataMode === "SIMULATED" ? ["SIMULATED"] : ["LIVE", "ESTIMATED", "HISTORICAL"];
 
   const [

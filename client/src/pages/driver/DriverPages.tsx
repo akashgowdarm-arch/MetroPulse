@@ -232,7 +232,7 @@ export function DriverProfilePage() {
 
   const [selectedStations, setSelectedStations] = useState<string[] | null>(null);
 
-  const form = useForm<z.infer<typeof driverProfileSchema>>({
+  const form = useForm<z.input<typeof driverProfileSchema>, unknown, z.output<typeof driverProfileSchema>>({
     resolver: zodResolver(driverProfileSchema),
     values: {
       driverCategory: profileQuery.data?.driverCategory ?? "auto_rickshaw",
@@ -417,7 +417,7 @@ export function DriverVehiclesPage() {
     enabled: Boolean(user),
   });
 
-  const form = useForm<z.infer<typeof vehicleSchema>>({
+  const form = useForm<z.input<typeof vehicleSchema>, unknown, z.output<typeof vehicleSchema>>({
     resolver: zodResolver(vehicleSchema),
     defaultValues: {
       vehicleCategory: "auto_rickshaw",

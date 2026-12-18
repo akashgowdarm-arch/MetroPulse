@@ -47,6 +47,7 @@ export async function selectBestEligibleDriver(params: {
   >;
   zoneCoordinates: [number, number];
   maxDeadheadMeters?: number;
+  autoOnly?: boolean;
   nowUtc?: Date;
 }): Promise<DriverSelectionResult> {
   const nowUtc = params.nowUtc ?? new Date();
@@ -109,6 +110,10 @@ export async function selectBestEligibleDriver(params: {
     }
 
     const vehicle = elig.activeVehicle;
+    if (params.autoOnly && !["auto_rickshaw", "electric_auto"].includes(vehicle.vehicleCategory)) {
+      rejectionReasons.add("not_an_auto_rickshaw");
+      continue;
+    }
     if (
       Math.min(avail.declaredAvailableSeats, vehicle.seatingCapacity) <
       params.request.requiredSeats

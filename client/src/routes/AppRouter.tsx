@@ -205,7 +205,6 @@ function LazyFallback() {
 export function AppRouter() {
   return (
     <BrowserRouter
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <Suspense fallback={<LazyFallback />}>
         <Routes>

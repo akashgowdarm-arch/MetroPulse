@@ -116,6 +116,7 @@ apiClient.interceptors.response.use(
 
     const isAuthEndpoint =
       reqUrl.includes("/auth/login") ||
+      reqUrl.includes("/auth/google") ||
       reqUrl.includes("/auth/register") ||
       reqUrl.includes("/auth/refresh") ||
       reqUrl.includes("/auth/logout");

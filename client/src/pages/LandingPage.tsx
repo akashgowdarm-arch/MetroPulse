@@ -46,7 +46,7 @@ export function LandingPage() {
     <MotionConfig reducedMotion="user">
       <div className="space-y-12">
         <Alert variant="warning" title="Pilot & Academic Development Notice">
-          MetroPulse is in local development for the Indiranagar–Whitefield corridor. Account onboarding and verification workflows are active; live ride dispatch, payments, and real-time metro telemetry are reserved for upcoming phases.
+          Sign in to explore the Indiranagar–Whitefield pilot. Trips and train arrivals are simulated. No real drivers are dispatched or payments collected.
         </Alert>
 
         {/* Hero Section */}

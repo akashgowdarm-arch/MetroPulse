@@ -241,6 +241,27 @@ export async function acceptDriverOffer(
     );
   }
 
+  if (
+    reqDoc.fareSnapshot.routingProvenance === "station_pickup_only" &&
+    (String(elig.activeVehicle._id) !== String(claimedOffer.vehicleId) ||
+      !["auto_rickshaw", "electric_auto"].includes(elig.activeVehicle.vehicleCategory))
+  ) {
+    await DriverOfferModel.updateOne(
+      { _id: claimedOffer._id },
+      { $set: { status: "cancelled", active: false, declineReason: "Auto changed before acceptance." } }
+    );
+    await RideRequestModel.updateOne(
+      { _id: reqDoc._id, active: true, status: "offer_pending" },
+      {
+        $set: { status: "searching" },
+        $addToSet: { rejectedDriverProfileIds: claimedOffer.driverProfileId },
+        $inc: { version: 1, offerRoundsCompleted: 1 },
+      }
+    );
+    await dispatchNextOfferForRequest(reqDoc._id, nowUtc);
+    throw new AppError("The eligible auto changed before acceptance.", 409, "AUTO_CHANGED");
+  }
+
   const rideCode = `RIDE-${claimedOffer.dataMode === "REAL" ? "RL" : "SIM"}-${crypto
     .randomBytes(3)
     .toString("hex")
@@ -1066,7 +1087,7 @@ export async function dropOffRideParticipant(params: {
     dataMode: updatedRide.dataMode,
     category: "ride",
     title: `Arrived at ${participant.coarseDestinationLabel}`,
-    body: `Your drop-off on simulated ride ${updatedRide.rideCode} has been recorded. Estimate only (${participant.estimatedFarePaise} paise simulation quote — no payment due).`,
+    body: updatedRide.routingProvenance === "station_pickup_only" ? "Your simulated drop-off has been recorded. No payment is due." : `Your drop-off on simulated ride ${updatedRide.rideCode} has been recorded. Estimate only (${participant.estimatedFarePaise} paise simulation quote — no payment due).`,
     deepLink: "/passenger/rides",
     rideId: updatedRide._id,
     nowUtc,

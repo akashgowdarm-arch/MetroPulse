@@ -133,6 +133,9 @@ export async function dispatchNextOfferForRequest(
   const selection = await selectBestEligibleDriver({
     request: reqDoc,
     zoneCoordinates: zone.location.coordinates as [number, number],
+    ...(reqDoc.fareSnapshot.routingProvenance === "station_pickup_only"
+      ? { autoOnly: true, maxDeadheadMeters: 2000 }
+      : {}),
     nowUtc,
   });
 
@@ -288,18 +291,20 @@ export async function createIndividualRideRequest(
   userId: string | mongoose.Types.ObjectId,
   input: {
     pickupStationCode: string;
-    pickupZoneCode: string;
-    destinationLat: number;
-    destinationLng: number;
-    destinationDisplayArea: string;
     partySize: number;
-    requestedDepartureUtc: string;
     vehicleCategory?: VehicleCategory;
     accessibilityRequired?: boolean;
     simulationConsentGranted: boolean;
     sourceCommuteOccurrenceId?: string | mongoose.Types.ObjectId;
     idempotencyKey?: string;
-  },
+  } & ({
+    stationOnly?: false;
+    pickupZoneCode: string;
+    destinationLat: number;
+    destinationLng: number;
+    destinationDisplayArea: string;
+    requestedDepartureUtc: string;
+  } | { stationOnly: true }),
   nowUtc: Date = new Date()
 ) {
   await reconcileExpiredRidesAndOffers(nowUtc);
@@ -329,16 +334,21 @@ export async function createIndividualRideRequest(
     );
   }
 
-  validateCoordinates(input.destinationLat, input.destinationLng);
-  if (!isWithinBengaluruBounds(input.destinationLat, input.destinationLng)) {
-    throw new AppError(
-      "Destination coordinates fall outside the Bengaluru metro last-mile service area.",
-      400,
-      "OUT_OF_CORRIDOR_BOUNDS"
-    );
+  if (input.stationOnly && dataMode !== "SIMULATED") {
+    throw new AppError("Station-only booking is available only in simulation.", 409, "SIMULATION_ONLY");
+  }
+  if (!input.stationOnly) {
+    validateCoordinates(input.destinationLat, input.destinationLng);
+    if (!isWithinBengaluruBounds(input.destinationLat, input.destinationLng)) {
+      throw new AppError(
+        "Destination coordinates fall outside the Bengaluru metro last-mile service area.",
+        400,
+        "OUT_OF_CORRIDOR_BOUNDS"
+      );
+    }
   }
 
-  const requestedDep = new Date(input.requestedDepartureUtc);
+  const requestedDep = input.stationOnly ? nowUtc : new Date(input.requestedDepartureUtc);
   if (
     Number.isNaN(requestedDep.getTime()) ||
     requestedDep.getTime() < nowUtc.getTime() - 10 * 60_000 ||
@@ -357,10 +367,12 @@ export async function createIndividualRideRequest(
       operationalStatus: { $in: ["operational", "partial"] },
     }).lean(),
     PickupZoneModel.findOne({
-      zoneCode: input.pickupZoneCode.trim().toUpperCase(),
+      ...(input.stationOnly
+        ? { stationCode: input.pickupStationCode.trim().toUpperCase() }
+        : { zoneCode: input.pickupZoneCode.trim().toUpperCase() }),
       reviewStatus: { $nin: ["rejected", "deactivated"] },
       operationalStatus: { $ne: "inactive" },
-    }).lean(),
+    }).sort({ zoneCode: 1 }).lean(),
   ]);
 
   if (!station) {
@@ -425,8 +437,16 @@ export async function createIndividualRideRequest(
     );
   }
 
-  const routingProvider = getActiveRoutingProvider();
-  const soloRoute = routingProvider.estimateSoloRoute(
+  const destinationLabel = input.stationOnly ? "Agreed in person" : input.destinationDisplayArea.trim();
+  const soloRoute = input.stationOnly ? {
+    available: true as const,
+    unavailableReason: null,
+    distanceMeters: 0,
+    durationMinutes: 0,
+    routingProviderId: "none",
+    provenance: "station_pickup_only",
+    disclaimer: "Pickup only. No route or fare was calculated.",
+  } : getActiveRoutingProvider().estimateSoloRoute(
     {
       lat: zone.location.coordinates[1],
       lng: zone.location.coordinates[0],
@@ -435,10 +455,10 @@ export async function createIndividualRideRequest(
     {
       lat: input.destinationLat,
       lng: input.destinationLng,
-      label: input.destinationDisplayArea.trim(),
+      label: destinationLabel,
     }
   );
-  if (!soloRoute.available || !farePolicy) {
+  if (!soloRoute.available || (!input.stationOnly && !farePolicy)) {
     throw new AppError(
       soloRoute.unavailableReason ?? "Authorized routing or fare policy is unavailable.",
       503,
@@ -446,12 +466,12 @@ export async function createIndividualRideRequest(
     );
   }
 
-  const soloFare = computeSoloFareEstimatePaise({
+  const soloFare = !input.stationOnly && farePolicy ? computeSoloFareEstimatePaise({
     distanceMeters: soloRoute.distanceMeters,
     durationMinutes: soloRoute.durationMinutes,
     policy: farePolicy,
-  });
-
+  }) : { totalPaise: 0 }; // Legacy numeric snapshot sentinel; not a fare quote.
+  const farePolicyTag = input.stationOnly ? "not_applicable" : farePolicy!.versionTag;
   const quoteHash = crypto
     .createHash("sha256")
     .update(
@@ -461,7 +481,7 @@ export async function createIndividualRideRequest(
         zone: zone.zoneCode,
         dist: soloRoute.distanceMeters,
         paise: soloFare.totalPaise,
-        pol: farePolicy.versionTag,
+        pol: farePolicyTag,
       })
     )
     .digest("hex")
@@ -495,10 +515,10 @@ export async function createIndividualRideRequest(
     fareSnapshot: {
       currency: "INR",
       totalEstimatedPaise: soloFare.totalPaise,
-      farePolicyVersionTag: farePolicy.versionTag,
+      farePolicyVersionTag: farePolicyTag,
       quoteHash,
-      provenance: farePolicy.provenance,
-      isFictionalSimulationTariff: farePolicy.isFictionalSimulationTariff,
+      provenance: input.stationOnly ? "no_quote" : farePolicy!.provenance,
+      isFictionalSimulationTariff: input.stationOnly || farePolicy!.isFictionalSimulationTariff,
       routingProviderId: soloRoute.routingProviderId,
       routingProvenance: soloRoute.provenance,
       routingDisclaimer: soloRoute.disclaimer,
@@ -516,7 +536,7 @@ export async function createIndividualRideRequest(
           stopIndex: 1,
           action: "drop_off",
           passengerUserId: new mongoose.Types.ObjectId(String(userId)),
-          displayLabel: input.destinationDisplayArea.trim(),
+          displayLabel: destinationLabel,
           distanceFromPrevMeters: soloRoute.distanceMeters,
           onboardSeatsAfter: 0,
         },
@@ -531,12 +551,12 @@ export async function createIndividualRideRequest(
           ? new mongoose.Types.ObjectId(String(input.sourceCommuteOccurrenceId))
           : null,
         partySize: input.partySize,
-        dropoffPoint: {
+        dropoffPoint: input.stationOnly ? null : {
           type: "Point",
           coordinates: [input.destinationLng, input.destinationLat],
         },
-        coarseDestinationLabel: input.destinationDisplayArea.trim(),
-        soloEstimatedPaise: soloFare.totalPaise,
+        coarseDestinationLabel: destinationLabel,
+        soloEstimatedPaise: input.stationOnly ? null : soloFare.totalPaise,
         acceptedSharePaise: soloFare.totalPaise,
         dispatchConsentGranted: false,
         dispatchConsentedAtUtc: null,
@@ -582,6 +602,31 @@ export async function createIndividualRideRequest(
     body: JSON.parse(JSON.stringify(payload)),
   });
   return payload;
+}
+
+export async function bookStationAuto(
+  userId: string | mongoose.Types.ObjectId,
+  input: { pickupStationCode: string; idempotencyKey: string },
+  nowUtc: Date = new Date()
+) {
+  const draft = await createIndividualRideRequest(userId, {
+    ...input,
+    stationOnly: true,
+    partySize: 1,
+    vehicleCategory: "auto_rickshaw",
+    simulationConsentGranted: true,
+  }, nowUtc);
+  if (!("rideRequest" in draft)) throw new AppError("Ride receipt unavailable.", 500, "RECEIPT_UNAVAILABLE");
+  const latest = await RideRequestModel.findById(draft.rideRequest.id);
+  if (!latest) throw new AppError("Ride request not found.", 404, "REQUEST_NOT_FOUND");
+  if (latest.active && latest.status === "awaiting_dispatch_consent") {
+    await confirmRideRequestDispatch(userId, String(latest._id), input.idempotencyKey, nowUtc);
+  } else if (latest.active && latest.status === "searching") {
+    await dispatchNextOfferForRequest(latest._id, nowUtc);
+  }
+  const updated = await RideRequestModel.findById(latest._id);
+  if (!updated) throw new AppError("Ride request not found.", 404, "REQUEST_NOT_FOUND");
+  return { rideRequest: sanitizeRideRequestForParticipant(updated, String(userId)) };
 }
 
 export async function convertPoolingProposalToRideRequest(

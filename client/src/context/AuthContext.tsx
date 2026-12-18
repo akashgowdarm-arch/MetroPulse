@@ -38,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clearAuthState = useCallback(
     (notice: string | null = null) => {
       setAccessToken(null);
+      document.cookie = "mp_session_hint=; Max-Age=0; path=/";
       setCsrfToken(null);
       setUser(null);
       queryClient.clear();
@@ -57,6 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return session.user;
       });
       setAccessToken(session.accessToken);
+      document.cookie = "mp_session_hint=1; path=/; SameSite=Lax; Max-Age=604800";
       setCsrfToken(session.csrfToken);
       setSessionNotice(null);
     },

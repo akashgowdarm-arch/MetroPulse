@@ -8,6 +8,7 @@ export const authRouter = Router();
 
 authRouter.get("/csrf", authController.getCsrfToken);
 authRouter.post("/register", authRateLimiter, authController.register);
+authRouter.post("/google", authRateLimiter, authController.google);
 authRouter.post("/login", authRateLimiter, authController.login);
 authRouter.post("/refresh", verifyCsrfProtection, authController.refresh);
 authRouter.post("/logout", verifyCsrfProtection, authController.logout);

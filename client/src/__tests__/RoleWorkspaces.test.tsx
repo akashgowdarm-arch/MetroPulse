@@ -44,7 +44,6 @@ function wrap(ui: React.ReactNode) {
       <QueryClientProvider client={qc}>
         <AuthProvider>
           <MemoryRouter
-            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
           >
             {ui}
           </MemoryRouter>
@@ -1089,6 +1088,13 @@ describe("Phase 3 Role Workspaces & Honest Preview Boundaries", () => {
     });
 
     wrap(<PassengerPoolingPage />);
+    const bookAuto = screen.getByRole("button", { name: /^Book Auto$/i });
+    expect(bookAuto).toBeDisabled();
+    expect(screen.queryByLabelText(/Destination/i)).not.toBeInTheDocument();
+    await screen.findByRole("option", { name: "Indiranagar" });
+    fireEvent.change(screen.getByLabelText(/Pickup metro station/i), { target: { value: "IDN" } });
+    expect(bookAuto).toBeEnabled();
+    fireEvent.click(screen.getByRole("tab", { name: /Shared Pooling/i }));
     await waitFor(() => {
       expect(screen.getByText(/Simulated Planning Only — No Live Driver Dispatch or Payment/i)).toBeInTheDocument();
       expect(screen.getByText(/POOL-TEST-01/i)).toBeInTheDocument();

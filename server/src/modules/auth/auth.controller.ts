@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { NextFunction, Request, Response } from "express";
 import {
   issueCsrfCookie,
@@ -70,6 +71,19 @@ export async function login(
       accessToken: result.accessToken,
       csrfToken,
     });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function google(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { idToken } = z.object({ idToken: z.string().min(1).max(8192) }).strict().parse(req.body);
+    const result = await authService.googleLogin(idToken, {
+      userAgent: req.header("user-agent"), ip: req.ip, correlationId: req.correlationId
+    });
+    setRefreshTokenCookie(res, result.refreshToken);
+    res.status(200).json({ user: result.user, accessToken: result.accessToken, csrfToken: issueCsrfCookie(res) });
   } catch (error) {
     next(error);
   }

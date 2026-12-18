@@ -1026,7 +1026,7 @@ export async function getAdminPositioningDiagnostics(nowUtc: Date = new Date()) 
       expiresAtUtc: { $gt: nowUtc },
     }),
     StationSupplySnapshotModel.find({}).sort({ computedAtUtc: -1 }).limit(16).lean(),
-    StationDemandObservationModel.countDocuments({ dataMode: "REAL" }),
+    StationDemandObservationModel.countDocuments({ dataMode: { $in: ["LIVE", "HISTORICAL"] } }),
     StationDemandObservationModel.countDocuments({ dataMode: "SIMULATED" }),
     DriverProfileModel.countDocuments({ verificationStatus: "approved" }),
     VehicleModel.countDocuments({

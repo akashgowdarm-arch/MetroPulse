@@ -74,8 +74,9 @@ export async function evaluateRealOperationalGate(
   const mlMode = getAllowedMlMode();
   const [realObservationsCount, fieldVerifiedActiveZonesCount] = await Promise.all([
     StationDemandObservationModel.countDocuments({
-      dataMode: "REAL",
-      observationStatus: "active",
+      dataMode: { $in: ["LIVE", "HISTORICAL"] },
+      observationStatus: { $in: ["finalized", "revised"] },
+      actualRideRequestsCount: { $ne: null },
     }),
     PickupZoneModel.countDocuments({
       reviewStatus: "field_verified",

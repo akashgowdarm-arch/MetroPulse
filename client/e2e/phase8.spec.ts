@@ -68,16 +68,10 @@ test.describe("MetroPulse Phase 8 Real-Time Ride Coordination E2E", () => {
       await expect(paxPage).toHaveURL(/\/passenger$/);
 
       await paxPage.goto("/passenger/rides");
-      await paxPage.getByRole("tab", { name: /Individual Ride \(Phase 8\)/i }).click();
-      await expect(
-        paxPage.getByText(/Request Individual Simulated Last-Mile Ride/i)
-      ).toBeVisible();
-      await paxPage.getByRole("button", { name: /Review Simulated Solo Estimate/i }).click();
-
-      await expect(
-        paxPage.getByText(/Phase 8 Simulated Ride Requests, Boarding Verification/i)
-      ).toBeVisible();
-      await paxPage.getByRole("button", { name: /Confirm Simulated Dispatch/i }).click();
+      await expect(paxPage.getByRole("tab", { name: /Station Pickup/i })).toHaveAttribute("aria-selected", "true");
+      await expect(paxPage.getByLabel(/Destination/i)).toHaveCount(0);
+      await paxPage.getByLabel(/Pickup metro station/i).selectOption("IDN");
+      await paxPage.getByRole("button", { name: /^Book Auto$/i }).click();
       await expect(paxPage.getByText(/offer_pending/i)).toBeVisible();
 
       // 3. Driver receives live offer via socket/query -> accepts -> sends private chat & marks arrived
@@ -224,6 +218,7 @@ test.describe("MetroPulse Phase 8 Real-Time Ride Coordination E2E", () => {
       await paxAPage.getByRole("button", { name: /Create Account/i }).click();
       await expect(paxAPage).toHaveURL(/\/passenger$/);
       await paxAPage.goto("/passenger/rides");
+      await paxAPage.getByRole("tab", { name: /Shared Pooling/i }).click();
       await paxAPage.getByLabel(/Pickup Metro Station/i).selectOption("KRAM");
       await expect(paxAPage.getByLabel(/Pickup Zone/i)).toContainText("KRAM");
       await paxAPage.getByRole("button", { name: /Create Planning Intent/i }).click();
@@ -239,6 +234,7 @@ test.describe("MetroPulse Phase 8 Real-Time Ride Coordination E2E", () => {
       await paxBPage.getByRole("button", { name: /Create Account/i }).click();
       await expect(paxBPage).toHaveURL(/\/passenger$/);
       await paxBPage.goto("/passenger/rides");
+      await paxBPage.getByRole("tab", { name: /Shared Pooling/i }).click();
       await paxBPage.getByLabel(/Pickup Metro Station/i).selectOption("KRAM");
       await expect(paxBPage.getByLabel(/Pickup Zone/i)).toContainText("KRAM");
       await paxBPage
