@@ -271,7 +271,7 @@ export function PassengerPoolingPage() {
           </div>
           <p className="mt-1 text-xs text-muted">
             {activeTab === "pooling"
-              ? "Compare estimated fares and detours before agreeing to share."
+              ? "Compare fares and detours on the Indiranagar–Whitefield pilot before agreeing to share."
               : "Request a pickup at your station or check your ride status."}
           </p>
         </div>

@@ -35,7 +35,7 @@ export function PublicLayout() {
               How It Works
             </a>
             <a href="/#corridor" className="hover:text-foreground">
-              Corridor
+              Plan a trip
             </a>
             <a href="/#faq" className="hover:text-foreground">
               FAQ
@@ -109,7 +109,7 @@ export function PublicLayout() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-muted hover:text-foreground"
               >
-                Indiranagar–Whitefield Corridor
+                Metro network
               </a>
               <a
                 href="/#faq"
@@ -151,7 +151,7 @@ export function PublicLayout() {
               MetroPulse · Bengaluru Urban Mobility Platform
             </p>
             <p className="mt-1">
-              Pilot Corridor: Namma Metro Purple Line (Indiranagar – Whitefield). Not affiliated with or endorsed by BMRCL.
+              Bengaluru metro trip planner · Simulated pickups on the Purple Line pilot. Not affiliated with or endorsed by BMRCL.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">

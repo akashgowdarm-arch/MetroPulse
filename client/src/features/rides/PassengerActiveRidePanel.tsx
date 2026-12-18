@@ -1,3 +1,6 @@
+import { useSearchParams } from "react-router-dom";
+import { LinePicker } from "@/features/network/NetworkPlanner";
+import { lines, pilot, stops, type Line } from "@/features/network/network";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -29,7 +32,13 @@ export function PassengerIndividualRequestTab({
   onConvertedOrConfirmed: () => void;
 }) {
   const queryClient = useQueryClient();
-  const [stationCode, setStationCode] = useState("");
+  const [params] = useSearchParams();
+  const [line, setLine] = useState<Line>(()=>lines.find(l=>l===params.get("line")) ?? "Purple");
+  const [stationCode, setStationCode] = useState(()=>{
+    const name = params.get("station") ?? "";
+    return stops[line].includes(name) ? pilot[name] ?? name : "";
+  });
+  const [preview, setPreview] = useState(false);
   const [requestKey, setRequestKey] = useState("");
 
   const stationsQ = useQuery({
@@ -47,6 +56,14 @@ export function PassengerIndividualRequestTab({
   });
 
   const stations = stationsQ.data?.stations ?? [];
+  const outside = stops[line].includes(stationCode) && !pilot[stationCode];
+  const available = stations.some(s=>s.stationCode===stationCode);
+  function resetStation(value:string) {
+    setStationCode(value);
+    setRequestKey("");
+    setPreview(false);
+    bookMut.reset();
+  }
 
   return (
     <Card className="space-y-4">
@@ -56,10 +73,11 @@ export function PassengerIndividualRequestTab({
         </CardTitle>
         <Badge variant="simulated">Simulation only</Badge>
       </CardHeader>
-      <Alert variant="warning">
-        Book Auto simulates a pickup. No real auto is called. Share your destination with the driver at pickup.
-      </Alert>
-      {stationsQ.isError && <Alert variant="error">Could not load metro stations. Try refreshing.</Alert>}
+      <LinePicker line={line} disabled={bookMut.isPending} change={l=>{
+        if (line!==l) {setLine(l);resetStation("");}
+      }}/>
+      <p className="text-sm text-muted">Try a pickup at any station. Only the Indiranagar–Whitefield pilot sends simulated requests. No real auto is called.</p>
+      {!outside && line==="Purple" && stationsQ.isError && <Alert variant="error">Could not load metro stations. Try refreshing.</Alert>}
       {bookMut.isError && <Alert variant="error">{(bookMut.error as ApiClientError).message}</Alert>}
       <div>
         <label htmlFor="indiv-station" className="block font-medium">Pickup metro station</label>
@@ -67,23 +85,27 @@ export function PassengerIndividualRequestTab({
           id="indiv-station"
           value={stationCode}
           disabled={bookMut.isPending}
-          onChange={(e) => {
-            setStationCode(e.target.value);
-            setRequestKey("");
-            bookMut.reset();
-          }}
+          onChange={e=>resetStation(e.target.value)}
           className="mt-2 h-12 text-base"
         >
           <option value="">Select the station you’re at</option>
-          {stations.map((station) => (
-            <option key={station.stationCode} value={station.stationCode}>{station.canonicalName}</option>
-          ))}
+          {stops[line].map(name=><option key={name} value={pilot[name] ?? name}>{name}</option>)}
         </Select>
       </div>
+      {outside ? <div className="space-y-3">
+        <Alert variant="info" title="Pickup preview only">This station is outside the booking pilot. No request will be sent.</Alert>
+        {preview && <div role="status" className="rounded-xl bg-primary/10 p-5">
+          <p className="mp-line">Demo · {line} Line</p>
+          <h3 className="mt-2 text-xl font-bold">{stationCode}</h3>
+          <p className="mt-2 text-sm">Check the signs for the auto stand. Share your destination at pickup. This preview has no driver or fare.</p>
+        </div>}
+        <Button className="w-full" size="lg" onClick={()=>setPreview(!preview)}>{preview?"Close preview":"Preview pickup"}</Button>
+      </div> : <>
+      {stationCode && !available && stationsQ.isSuccess && <Alert variant="info">This pickup is currently unavailable.</Alert>}
       <Button
         type="button"
         size="lg" className="w-full"
-        disabled={!stationCode || bookMut.isPending}
+        disabled={!available || bookMut.isPending}
         onClick={() => {
           const key = requestKey || crypto.randomUUID();
           setRequestKey(key);
@@ -92,6 +114,7 @@ export function PassengerIndividualRequestTab({
       >
         {bookMut.isPending ? "Requesting…" : "Book Auto"}
       </Button>
+      </>}
     </Card>
   );
 }

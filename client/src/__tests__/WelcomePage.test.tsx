@@ -48,11 +48,17 @@ describe("WelcomePage", () => {
 
     expect(screen.getByText(/metropulse_dev/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Explore as guest" })).toHaveAttribute("href", "/login?guest=1");
-    const station = screen.getByRole("combobox", { name: /Station 1 of 16/i });
+    const station = screen.getByRole("combobox", { name: /Get off at/i });
     expect(station).toHaveDisplayValue("Indiranagar");
     fireEvent.click(screen.getByRole("button", { name: "Next station" }));
     expect(station).toHaveDisplayValue("Swami Vivekananda Road");
     fireEvent.click(screen.getByRole("button", { name: "Hoodi" }));
     expect(station).toHaveDisplayValue("Hoodi");
+    fireEvent.click(screen.getByRole("button",{name:/Try a 4-line trip/i}));
+    expect(station).toHaveDisplayValue("Kalena Agrahara");
+    expect(screen.getByText(/3 changes/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Reverse journey"}));
+    expect(station).toHaveDisplayValue("Indiranagar");
+    expect(document.querySelector("video")).toHaveAttribute("src", "/metro.mp4");
   });
 });

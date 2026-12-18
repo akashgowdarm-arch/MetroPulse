@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { SYNTHETIC_CORRIDOR_STATIONS as stations } from "@/features/previews/syntheticFixtures";
+import { NetworkPlanner } from "@/features/network/NetworkPlanner";
 import { GoogleLogin } from "@/components/GoogleLogin";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -162,30 +161,9 @@ export function LoginPage() {
 }
 
 function GuestCorridor() {
-  const [index, setIndex] = useState(0);
-  const station = stations[index];
-  return <section className="mx-auto max-w-lg space-y-5 rounded-2xl border border-border bg-surface p-6">
-    <div>
-      <p className="text-xs font-bold uppercase tracking-widest text-primary">Guest · Purple Line</p>
-      <h1 className="mt-2 text-2xl font-bold">Explore the corridor</h1>
-      <p className="mt-2 text-sm text-muted">Sample stations and pickup points for the pilot. Check station signs before travelling.</p>
-    </div>
-    <label className="block text-sm font-medium">Choose a station
-      <select className="mt-2 block w-full rounded-xl border border-border bg-background p-3"
-        value={index} onChange={e => setIndex(Number(e.target.value))}>
-        {stations.map((s,i) => <option key={s.stationId} value={i}>{s.name}</option>)}
-      </select>
-    </label>
-    <div aria-live="polite" className="space-y-3 rounded-xl bg-primary/10 p-4">
-      <h2 className="font-semibold">{station.name} pickup points</h2>
-      <ul className="space-y-2 text-sm">{station.pickupZones.map(zone => <li key={zone}>{zone}</li>)}</ul>
-      <p className="text-xs text-muted">Nearby · {station.nearbyHubs.join(" · ")}</p>
-    </div>
-    <div className="flex items-center justify-between text-sm">
-      <button disabled={!index} className="p-2 disabled:opacity-40" onClick={() => setIndex(index-1)}>← Previous</button>
-      <span>{index+1} of {stations.length}</span>
-      <button disabled={index===stations.length-1} className="p-2 disabled:opacity-40" onClick={() => setIndex(index+1)}>Next →</button>
-    </div>
-    <Link to="/login" className="block rounded-xl bg-primary py-3 text-center font-semibold text-white">Sign in for simulated bookings</Link>
-  </section>;
+  return <div className="space-y-4">
+    <h1 className="mp-line">Guest · Bengaluru</h1>
+    <NetworkPlanner guest/>
+    <Link to="/login" className="block rounded-xl bg-primary py-3 text-center font-semibold text-primary-foreground">Sign in for simulated bookings</Link>
+  </div>;
 }
