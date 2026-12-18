@@ -1,4 +1,4 @@
-import { ArrowRight, Car, ChevronLeft, ChevronRight, MapPin, TrainFront, Users } from "lucide-react";
+import { ArrowRight, Pause, Play, Car, ChevronLeft, ChevronRight, MapPin, TrainFront, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
@@ -6,6 +6,40 @@ import { Button } from "@/components/ui/Button";
 import { roleHomePath } from "@/components/ProtectedRoute";
 import type { UserRole } from "@/types/auth";
 import { SYNTHETIC_CORRIDOR_STATIONS as stops } from "@/features/previews/syntheticFixtures";
+
+function MetroFootage() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const sync = () => setEnabled(!motion?.matches && !network?.saveData);
+    sync();
+    motion?.addEventListener?.("change", sync);
+    return () => motion?.removeEventListener?.("change", sync);
+  }, []);
+
+  if (!enabled) return null;
+  return (
+    <>
+      <video ref={video} aria-hidden="true" className="mp-footage" muted autoPlay
+        playsInline loop preload="metadata" poster="/metro.webp" src="/metro.mp4"
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setEnabled(false)} />
+      <button type="button" className="mp-motion" aria-label={playing ? "Pause background video" : "Play background video"}
+        onClick={() => {
+          const player = video.current;
+          if (!player) return;
+          if (player.paused) void player.play().catch(() => setPlaying(false));
+          else player.pause();
+        }}>
+        {playing ? <Pause size={16}/> : <Play size={16}/>}
+      </button>
+    </>
+  );
+}
 
 export function LandingPage() {
   const role = useOutletContext<UserRole | undefined>();
@@ -19,7 +53,7 @@ export function LandingPage() {
   const passenger = role === "passenger";
   return (
     <div className="space-y-10 pb-8 sm:space-y-14">
-      <section id="problem" className="mp-hero">
+      <section id="problem" className="mp-hero mp-cinema">
         <div className="mp-copy">
           <p className="mp-line"><TrainFront size={17} /> Bengaluru · Purple Line</p>
           <h1>From metro to<br/><span>your doorstep.</span></h1>
@@ -35,7 +69,7 @@ export function LandingPage() {
           </div>
           <p className="mt-4 text-xs font-medium text-muted">Simulation only · No real rides or payments</p>
         </div>
-        <img src="/purple-line.svg" alt="" width="760" height="510"/>
+        <MetroFootage />
       </section>
       <section id="corridor">
         <div className="flex flex-wrap items-center justify-between gap-3">
