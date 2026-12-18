@@ -63,6 +63,16 @@ describe("Phase 3 Authentication & Session Frontend Flows", () => {
     );
   }
 
+  it("opens the public corridor without a session and returns to login", async () => {
+    renderApp("/login");
+    fireEvent.click(await screen.findByRole("link", { name: /continue as guest/i }));
+    expect(await screen.findByText("Indiranagar pickup points")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    expect(screen.queryByText("Indiranagar pickup points")).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: /sign in for simulated bookings/i }));
+    expect(await screen.findByLabelText("Email address")).toBeInTheDocument();
+  });
+
   it("blocks open redirects in isSafeInternalPath helper", () => {
     expect(isSafeInternalPath("/driver/vehicles")).toBe(true);
     expect(isSafeInternalPath("//evil.com")).toBe(false);
