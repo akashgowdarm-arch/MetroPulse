@@ -1093,7 +1093,12 @@ describe("Phase 3 Role Workspaces & Honest Preview Boundaries", () => {
     expect(screen.queryByLabelText(/Destination/i)).not.toBeInTheDocument();
     await screen.findByRole("option", { name: "Indiranagar" });
     fireEvent.change(screen.getByLabelText(/Pickup metro station/i), { target: { value: "IDN" } });
-    expect(bookAuto).toBeEnabled();
+    await waitFor(()=>expect(bookAuto).toBeEnabled());
+    fireEvent.click(screen.getByRole("button",{name:/Pink 6/i}));
+    fireEvent.change(screen.getByLabelText(/Pickup metro station/i),{target:{value:"Hulimavu"}});
+    expect(screen.queryByRole("button",{name:/^Book Auto$/i})).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:/Preview pickup/i}));
+    expect(screen.getByRole("heading",{name:"Hulimavu"})).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: /Shared Pooling/i }));
     await waitFor(() => {
       expect(screen.getByText(/Simulated Planning Only — No Live Driver Dispatch or Payment/i)).toBeInTheDocument();

@@ -1,11 +1,11 @@
-import { ArrowRight, Pause, Play, Car, ChevronLeft, ChevronRight, MapPin, TrainFront, Users } from "lucide-react";
+import { NetworkPlanner } from "@/features/network/NetworkPlanner";
+import { ArrowRight, Pause, Play, Car, TrainFront, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Button } from "@/components/ui/Button";
 import { roleHomePath } from "@/components/ProtectedRoute";
 import type { UserRole } from "@/types/auth";
-import { SYNTHETIC_CORRIDOR_STATIONS as stops } from "@/features/previews/syntheticFixtures";
 
 function MetroFootage() {
   const video = useRef<HTMLVideoElement>(null);
@@ -43,69 +43,35 @@ function MetroFootage() {
 
 export function LandingPage() {
   const role = useOutletContext<UserRole | undefined>();
-  const [index, select] = useState(0);
-  const rail = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const track = rail.current;
-    if (track) track.scrollLeft = (index + .5) * track.scrollWidth / stops.length - track.clientWidth / 2;
-  }, [index]);
-  const stop = stops[index]!;
   const passenger = role === "passenger";
   return (
     <div className="space-y-10 pb-8 sm:space-y-14">
       <section id="problem" className="mp-hero mp-cinema">
         <div className="mp-copy">
-          <p className="mp-line"><TrainFront size={17} /> Bengaluru · Purple Line</p>
+          <p className="mp-line"><TrainFront size={17} /> Bengaluru · Namma Metro</p>
           <h1>From metro to<br/><span>your doorstep.</span></h1>
-          <p className="mp-lead">Choose your station, find a pickup point and try booking an auto. Share your destination at pickup.</p>
+          <p className="mp-lead">Plan your trip across Bengaluru’s four metro lines. Explore auto pickups for the last stretch.</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link to={role ? (passenger ? "/passenger/rides" : roleHomePath(role)) : "/login"}>
                 {role ? (passenger ? "Book an auto" : "Open workspace") : "Sign in to book"} <ArrowRight size={18}/>
               </Link>
             </Button>
-            {role ? <Button asChild variant="outline"><a href="#corridor">See stations</a></Button> :
+            {role ? <Button asChild variant="outline"><a href="#corridor">Plan a trip</a></Button> :
               <Button asChild variant="outline" size="lg"><Link to="/login?guest=1">Explore as guest</Link></Button>}
           </div>
           <p className="mt-4 text-xs font-medium text-muted">Simulation only · No real rides or payments</p>
         </div>
         <MetroFootage />
       </section>
-      <section id="corridor">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="mp-title">Explore the Purple Line</h2>
-          <span className="text-sm text-muted">{stops.length} stations · Simulated pickup points</span>
-        </div>
-        <div className="mt-5 rounded-3xl border border-border bg-surface p-5 sm:p-8">
-          <div className="flex justify-between text-sm font-semibold"><span>Indiranagar</span><span>Whitefield</span></div>
-          <div className="mp-rail" ref={rail}>
-            {stops.map((s,i) => <button key={s.stationId} type="button" aria-label={s.name} aria-pressed={index === i} title={s.name} onClick={()=>select(i)} />)}
-          </div>
-          <div className="mt-3 grid items-center gap-5 border-t border-border pt-5 md:grid-cols-2">
-            <div>
-              <label htmlFor="pilot-stop" className="mp-line">Station {index+1} of {stops.length}</label>
-              <div className="mt-2 flex items-center gap-2">
-                <select className="h-12 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 font-semibold" id="pilot-stop" value={index} onChange={e=>select(Number(e.target.value))}>
-                  {stops.map((s,i)=><option value={i} key={s.stationId}>{s.name}</option>)}
-                </select>
-                <Button variant="outline" className="w-11 px-0" aria-label="Previous station" disabled={!index} onClick={()=>select(index-1)}><ChevronLeft size={18}/></Button>
-                <Button variant="outline" className="w-11 px-0" aria-label="Next station" disabled={index===stops.length-1} onClick={()=>select(index+1)}><ChevronRight size={18}/></Button>
-              </div>
-            </div>
-            <div aria-live="polite" className="space-y-2 text-sm md:pl-6">
-              {stop.pickupZones.map(zone=><p key={zone} className="flex items-center gap-2"><MapPin className="shrink-0 text-primary" size={17}/>{zone}</p>)}
-              <p className="text-muted">Nearby · {stop.nearbyHubs.join(", ")}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NetworkPlanner passenger={passenger} />
       <section id="how-it-works">
         <h2 className="mp-title">How station pickup works</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {([
-            [TrainFront,"Pick your stop","Choose the station where you’ll leave the metro. Check the suggested pickup points."],
-            [Car,"Request an auto","Select Book Auto to simulate a pickup. You can tell the driver where you’re going when you meet."],
-            [Users,"Prefer to share?","Use Shared Pooling to compare estimated fares and detours before deciding."]
+            [TrainFront,"Pick your stop","Choose where to board and get off. See which trains to take and where to change."],
+            [Car,"Request an auto","Try Book Auto on the Indiranagar–Whitefield pilot. You can tell the driver where you’re going when you meet."],
+            [Users,"Prefer to share?","On the pilot corridor, use Shared Pooling to compare estimated fares and detours before deciding."]
           ] as const).map(([Icon,title,body])=><div key={title} className="rounded-2xl bg-primary/5 p-6">
             <Icon className="mb-4 text-primary"/><h3 className="text-lg font-bold">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>

@@ -1,3 +1,4 @@
+import { NetworkPlanner } from "@/features/network/NetworkPlanner";
 import { lowData } from "@/utils/lowData";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -52,7 +53,7 @@ export function PassengerHomePage() {
         <div>
           <h1 className="text-2xl font-bold">Welcome, {user.fullName}</h1>
           <p className="text-xs text-muted">
-            Bengaluru · Indiranagar to Whitefield
+            Bengaluru · 4 metro lines · 88 stations
           </p>
         </div>
         <Badge variant={user.emailVerified ? "success" : "warning"}>
@@ -62,7 +63,7 @@ export function PassengerHomePage() {
 
       <section className="mp-hero">
         <div className="mp-copy">
-          <p className="mp-line"><TrainFront size={17}/> Purple Line · Simulation</p>
+          <p className="mp-line"><TrainFront size={17}/> Namma Metro · Simulation</p>
           <h2>At the metro?<br/><span>Find an auto.</span></h2>
           <p className="mp-lead">Choose your pickup station. Share your destination with the driver when you meet.</p>
           <Button asChild size="lg"><Link to="/passenger/rides"><Compass size={19}/> Book an auto or share a ride</Link></Button>
@@ -72,7 +73,7 @@ export function PassengerHomePage() {
       </section>
       <div className="grid gap-4 sm:grid-cols-3">
         {([
-          [MapPin, "Stations & Map", "Find pickup zones and arrivals", "stations"],
+          [MapPin, "Stations & Map", "Plan routes and find interchanges", "stations"],
           [CalendarClock, "Recurring Commutes", "Plan your regular journeys", "commutes"],
           [UserCheck, "Profile & Sessions", "Manage language and security", "profile"]
         ] as const).map(([Icon,label,detail,path])=>(
@@ -83,6 +84,7 @@ export function PassengerHomePage() {
           </Link>
         ))}
       </div>
+      <NetworkPlanner passenger/>
       <p className="text-xs text-muted">{t.pilotNotice}</p>
     </div>
   );
@@ -193,7 +195,7 @@ export function PassengerStationsPage() {
             setGeoState({
               status: "out_of_corridor",
               message:
-                "Your location appears outside the Bengaluru Indiranagar–Whitefield pilot area. All 16 Purple Line stations remain browsable below.",
+                "Your location appears outside the Bengaluru Indiranagar–Whitefield pilot area. All 16 pilot stations remain browsable below.",
             });
             return;
           }
@@ -234,9 +236,12 @@ export function PassengerStationsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <h1 className="sr-only">Bengaluru metro stations</h1>
+      <NetworkPlanner passenger onPilot={code=>{setSearch("");setSelectedCode(code);setViewMode("map");}}/>
+      <div id="pilot-map" className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold">Purple Line Station Discovery</h1>
+          <h2 className="text-2xl font-bold">Purple Line pilot · Map &amp; arrivals</h2>
+          <p className="text-sm text-muted">Nearby search, pickup zones and forecasts cover 16 stops from Indiranagar to Whitefield.</p>
           <p className="text-xs text-muted">{t.lowNetworkBanner}</p>
         </div>
         <div className="flex flex-wrap gap-2">
